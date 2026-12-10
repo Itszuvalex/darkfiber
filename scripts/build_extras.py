@@ -42,6 +42,28 @@ def blend(fg, bg, a):
     return '#%02X%02X%02X' % tuple(round(x * a + y * (1 - a)) for x, y in zip(f, b))
 
 
+def contrast(a, b):
+    def lum(h):
+        def lin(c):
+            c /= 255
+            return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+        r, g, b_ = rgb(h)
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b_)
+    x, y = sorted((lum(a), lum(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+
+def soft(r, a, floor):
+    """fg blended toward the panel background, kept at `floor`:1 or better on it.
+    Secondary UI text (file trees, inactive tabs, status bars): quieter than
+    fg but clearly brighter than ignored/hidden, which use the `muted` role."""
+    while True:
+        c = blend(r['fg'], r['bg_dark'], a)
+        if contrast(c, r['bg_dark']) >= floor or a >= 1:
+            return c
+        a += 0.02
+
+
 def alpha(h, a):
     return h.upper() + '%02X' % round(a * 255)
 
@@ -142,14 +164,16 @@ def zed_theme(t, title):
         'ghost_element.selected': r['surface_alt'],
         'ghost_element.disabled': '#00000000',
         'text': r['fg'],
-        'text.muted': r['muted'],
-        'text.placeholder': r['muted'],
-        'text.disabled': r['border'],
+        # Zed draws file-tree entries in text.muted; it must stay well apart
+        # from ignored/hidden (muted), or every file looks gitignored.
+        'text.muted': soft(r, 0.78, 4.5),
+        'text.placeholder': soft(r, 0.6, 3.0),
+        'text.disabled': r['muted'],
         'text.accent': r['accent_light'],
         'icon': r['fg'],
-        'icon.muted': r['muted'],
-        'icon.disabled': r['border'],
-        'icon.placeholder': r['muted'],
+        'icon.muted': soft(r, 0.78, 4.5),
+        'icon.disabled': r['muted'],
+        'icon.placeholder': soft(r, 0.6, 3.0),
         'icon.accent': r['accent_light'],
         'status_bar.background': r['bg_dark'],
         'title_bar.background': r['bg_dark'],
@@ -478,10 +502,10 @@ def vscode(t, title):
         'editorHoverWidget.background': r['surface'], 'editorHoverWidget.border': r['border'],
         'editorGroupHeader.tabsBackground': r['bg_dark'], 'editorGroup.border': r['surface_alt'],
         'tab.activeBackground': r['bg'], 'tab.inactiveBackground': r['bg_dark'], 'tab.border': r['bg_dark'],
-        'tab.activeForeground': r['fg_bright'], 'tab.inactiveForeground': r['muted'],
+        'tab.activeForeground': r['fg_bright'], 'tab.inactiveForeground': soft(r, 0.78, 4.5),
         'tab.activeBorderTop': r['accent_light'],
         'activityBar.background': r['bg_dark'], 'activityBar.foreground': r['fg'],
-        'activityBar.inactiveForeground': r['muted'], 'activityBarBadge.background': r['accent'],
+        'activityBar.inactiveForeground': soft(r, 0.78, 4.5), 'activityBarBadge.background': r['accent'],
         'activityBarBadge.foreground': r['on_accent'], 'activityBar.activeBorder': r['accent_light'],
         'sideBar.background': r['bg_dark'], 'sideBar.foreground': r['fg'], 'sideBar.border': r['bg_dark'],
         'sideBarTitle.foreground': r['fg_bright'], 'sideBarSectionHeader.background': r['bg_dark'],
@@ -489,7 +513,7 @@ def vscode(t, title):
         'list.inactiveSelectionBackground': r['surface'], 'list.hoverBackground': r['surface'],
         'list.highlightForeground': r['pop'], 'list.focusOutline': r['accent'],
         'list.errorForeground': r['error'], 'list.warningForeground': r['warning'],
-        'statusBar.background': r['bg_dark'], 'statusBar.foreground': r['muted'], 'statusBar.border': r['bg_dark'],
+        'statusBar.background': r['bg_dark'], 'statusBar.foreground': soft(r, 0.78, 4.5), 'statusBar.border': r['bg_dark'],
         'statusBar.debuggingBackground': r['orange'], 'statusBar.debuggingForeground': r['on_accent'],
         'statusBar.noFolderBackground': r['bg_dark'], 'statusBarItem.remoteBackground': r['accent'],
         'statusBarItem.remoteForeground': r['on_accent'],
@@ -523,7 +547,7 @@ def vscode(t, title):
         'diffEditor.removedTextBackground': alpha(t.fg('GitSignsDelete'), 0.15),
         'terminal.background': r['bg'], 'terminal.foreground': r['fg'],
         'terminalCursor.foreground': r['accent_light'],
-        'breadcrumb.foreground': r['muted'], 'breadcrumb.focusForeground': r['fg_bright'],
+        'breadcrumb.foreground': soft(r, 0.78, 4.5), 'breadcrumb.focusForeground': r['fg_bright'],
         'minimap.selectionHighlight': alpha(sel, 0.9),
     }
     names = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White']
