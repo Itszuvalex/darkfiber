@@ -103,6 +103,18 @@ Generated files live in [`extras/`](extras):
 | Windows Terminal | `extras/windows-terminal/darkfiber.json` (all schemes) |
 | CSS | `extras/css/darkfiber[-hue].css`, or `darkfiber-all.css` for every variant |
 | JSON | `extras/json/darkfiber.json`: raw palette, semantic roles and ANSI colors |
+| Zed | `extras/zed/`: an extension with all 14 themes (copy `themes/darkfiber.json` to `~/.config/zed/themes/`) |
+| VS Code | `extras/vscode/`: an extension with all 14 themes (`npx @vscode/vsce package` there, then install the `.vsix`) |
+| bat / delta | `extras/bat/*.tmTheme` (`bat cache --build` after copying into `$(bat --config-dir)/themes`) |
+| zsh | `extras/zsh/*.zsh`: zsh-syntax-highlighting and autosuggestion styles, plus fzf colors |
+| fzf | `extras/fzf/*.txt`: a `--color=` string |
+| starship | `extras/starship/*.toml`: `[palettes.darkfiber]`, with Catppuccin's color names so its presets work |
+| zellij | `extras/zellij/*.kdl` |
+| btop | `extras/btop/*.theme` |
+| Hyprland / hyprlock | `extras/hyprland/*.conf`: `$variables`, with Catppuccin names so its hyprlock layout works |
+
+The Zed, VS Code, bat and shell themes are generated from Neovim's own highlights, so a
+keyword, string or command is the same color everywhere.
 
 Terminal palettes keep frost blue and cyan for ANSI blue and cyan so CLI tools
 keep their meaning; the hero shows in the cursor and selection.
@@ -123,6 +135,7 @@ Colors come from one script. Edit `palette/gen.py`, then:
 python palette/gen.py                       # palettes.lua + extras/
 nvim --headless --clean --cmd "set rtp^=." -l scripts/dump_highlights.lua build/highlights.json
 python scripts/build_site.py build/highlights.json   # docs/ site + README images
+python scripts/build_extras.py build/highlights.json # Zed, VS Code, bat, zsh, fzf, starship, zellij, btop, Hyprland
 ```
 
 `dump_highlights.lua` loads every variant in both modes and fails if any

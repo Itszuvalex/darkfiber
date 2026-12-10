@@ -1,0 +1,16 @@
+// Darkfiber (darkfiber-red-light) for zellij
+themes {
+    darkfiber-red-light {
+        fg "#453A3A"
+        bg "#D8DEE9"
+        black "#D3D9E3"
+        red "#AA3045"
+        green "#628343"
+        yellow "#A17918"
+        blue "#A34D52"
+        magenta "#7F5177"
+        cyan "#A55A69"
+        white "#242933"
+        orange "#9D4528"
+    }
+}

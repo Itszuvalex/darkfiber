@@ -1,0 +1,1 @@
+--color=fg:#453A3A,bg:#E5E9F0,hl:#378498,fg+:#242933,bg+:#D8DEE9,hl+:#378498,info:#A34D52,prompt:#A55A69,pointer:#A55A69,marker:#628343,spinner:#A55A69,header:#008586,border:#BCC4D1,label:#A55A69,query:#242933,gutter:#E5E9F0,separator:#BCC4D1,scrollbar:#BCC4D1

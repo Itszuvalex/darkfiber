@@ -1,0 +1,98 @@
+{
+  "name": "darkfiber",
+  "displayName": "Darkfiber",
+  "publisher": "Itszuvalex",
+  "version": "0.1.0",
+  "description": "Seven hues on a Nord gray ground, each with a dark and a light mode.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Itszuvalex/darkfiber"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "light",
+    "nord",
+    "neovim"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Darkfiber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Red",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-red-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Red Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-red-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Orange",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-orange-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Orange Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-orange-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Yellow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-yellow-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Yellow Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-yellow-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Green",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-green-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Green Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-green-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Blue",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-blue-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Blue Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-blue-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Purple",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-purple-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Purple Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-purple-light-color-theme.json"
+      }
+    ]
+  }
+}

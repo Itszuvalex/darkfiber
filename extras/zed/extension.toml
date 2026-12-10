@@ -1,0 +1,7 @@
+id = "darkfiber"
+name = "Darkfiber"
+version = "0.1.0"
+schema_version = 1
+authors = ["Itszuvalex"]
+description = "Seven hues on a Nord gray ground, each with a dark and a light mode."
+repository = "https://github.com/Itszuvalex/darkfiber"

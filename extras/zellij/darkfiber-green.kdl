@@ -1,0 +1,16 @@
+// Darkfiber (darkfiber-green) for zellij
+themes {
+    darkfiber-green {
+        fg "#C5CBC5"
+        bg "#3B4252"
+        black "#191D24"
+        red "#BF616A"
+        green "#A3BE8C"
+        yellow "#EBCB8B"
+        blue "#80AC81"
+        magenta "#B48EAD"
+        cyan "#99CCAA"
+        white "#DAE0DA"
+        orange "#D08770"
+    }
+}

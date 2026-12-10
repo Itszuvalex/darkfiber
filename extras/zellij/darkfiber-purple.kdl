@@ -1,0 +1,16 @@
+// Darkfiber (darkfiber-purple) for zellij
+themes {
+    darkfiber-purple {
+        fg "#CAC7CE"
+        bg "#3B4252"
+        black "#191D24"
+        red "#BF616A"
+        green "#A3BE8C"
+        yellow "#EBCB8B"
+        blue "#A38BC8"
+        magenta "#B48EAD"
+        cyan "#CAA9DA"
+        white "#DFDCE4"
+        orange "#D08770"
+    }
+}
