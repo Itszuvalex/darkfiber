@@ -1,12 +1,13 @@
 -- Darkfiber's house style, applied after the nordic-derived groups.
 --
--- Each variant swaps Nord's pale-blue "frost" family (blue0/1/2 + cyan) for one
--- hero hue. Two rules keep a warm/cool counterpoint in every variant:
---   * Hot heroes (red, orange, yellow) give keywords and delimiters a cool
---     color opposite the hero. Cool heroes keep Nord's orange keywords.
+-- Each variant swaps the frost family (blue0/1/2 + cyan) for one hero hue.
+-- Two rules keep a counterpoint to the hero in every variant:
+--   * Hue variants give keywords and delimiters their own color, roughly
+--     opposite the hero (palettes `keyword`). Plain Darkfiber keeps
+--     nordic.nvim's orange keywords.
 --   * When the hero lands on an aurora color (red macros, yellow types, green
---     strings, purple constants), that role moves: to the orange the keywords
---     freed in hot variants, or to Nord's frost blue in cool ones.
+--     strings, purple constants), that role moves to the orange the keywords
+--     freed (or to frost blue if a variant has no keyword color).
 -- Diagnostic and git colors keep their meaning and are never remapped.
 local U = require('darkfiber.utils')
 

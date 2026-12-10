@@ -7,7 +7,7 @@
   "variants": {
     "frost": {
       "title": "Darkfiber",
-      "description": "Nord's pale-blue frost. The default.",
+      "description": "Frost blues, deep to icy, with warm orange keywords.",
       "modes": {
         "dark": {
           "id": "darkfiber",
@@ -941,7 +941,7 @@
     },
     "green": {
       "title": "Darkfiber Green",
-      "description": "Sage, mint and teal, with orange keywords.",
+      "description": "Sage, mint and teal, with rose keywords.",
       "modes": {
         "dark": {
           "id": "darkfiber-green",
@@ -961,7 +961,7 @@
             "accent": "#80AC81",
             "accent_light": "#99CCAA",
             "accent_alt": "#8CC5B7",
-            "keyword": "#D08770",
+            "keyword": "#D994A3",
             "pop": "#D08770",
             "red": "#BF616A",
             "orange": "#D08770",
@@ -1049,6 +1049,11 @@
               "bright": "#9DCCDA",
               "dim": "#81A1C1"
             },
+            "keyword": {
+              "base": "#D994A3",
+              "bright": "#E2A3B1",
+              "dim": "#CE8797"
+            },
             "collides": "green",
             "pop": "#D08770"
           }
@@ -1071,7 +1076,7 @@
             "accent": "#4E8751",
             "accent_light": "#469264",
             "accent_alt": "#3B9180",
-            "keyword": "#9D4528",
+            "keyword": "#A25065",
             "pop": "#9D4528",
             "red": "#AA3045",
             "orange": "#9D4528",
@@ -1159,6 +1164,11 @@
               "bright": "#4D8A9C",
               "dim": "#3F678D"
             },
+            "keyword": {
+              "base": "#A25065",
+              "bright": "#AB6073",
+              "dim": "#98435A"
+            },
             "collides": "green",
             "pop": "#9D4528"
           }
@@ -1167,7 +1177,7 @@
     },
     "blue": {
       "title": "Darkfiber Blue",
-      "description": "Cobalt, azure and sky, with orange keywords.",
+      "description": "Cobalt, azure and sky, with coral keywords.",
       "modes": {
         "dark": {
           "id": "darkfiber-blue",
@@ -1187,7 +1197,7 @@
             "accent": "#669BDE",
             "accent_light": "#81BFEB",
             "accent_alt": "#7DBFD7",
-            "keyword": "#D08770",
+            "keyword": "#E39383",
             "pop": "#D08770",
             "red": "#BF616A",
             "orange": "#D08770",
@@ -1275,6 +1285,11 @@
               "bright": "#9DCCDA",
               "dim": "#81A1C1"
             },
+            "keyword": {
+              "base": "#E39383",
+              "bright": "#EBA293",
+              "dim": "#D88575"
+            },
             "collides": null,
             "pop": "#D08770"
           }
@@ -1297,7 +1312,7 @@
             "accent": "#236BBF",
             "accent_light": "#007CB7",
             "accent_alt": "#0081A0",
-            "keyword": "#9D4528",
+            "keyword": "#AD4D3C",
             "pop": "#9D4528",
             "red": "#AA3045",
             "orange": "#9D4528",
@@ -1385,6 +1400,11 @@
               "bright": "#4D8A9C",
               "dim": "#3F678D"
             },
+            "keyword": {
+              "base": "#AD4D3C",
+              "bright": "#B55D4C",
+              "dim": "#A33E2D"
+            },
             "collides": null,
             "pop": "#9D4528"
           }
@@ -1393,7 +1413,7 @@
     },
     "purple": {
       "title": "Darkfiber Purple",
-      "description": "Violet, lilac and orchid, with orange keywords.",
+      "description": "Violet, lilac and orchid, with mint keywords.",
       "modes": {
         "dark": {
           "id": "darkfiber-purple",
@@ -1413,7 +1433,7 @@
             "accent": "#A38BC8",
             "accent_light": "#CAA9DA",
             "accent_alt": "#CFA0C3",
-            "keyword": "#D08770",
+            "keyword": "#86C7B0",
             "pop": "#EBCB8B",
             "red": "#BF616A",
             "orange": "#D08770",
@@ -1501,6 +1521,11 @@
               "bright": "#9DCCDA",
               "dim": "#81A1C1"
             },
+            "keyword": {
+              "base": "#86C7B0",
+              "bright": "#98D3BD",
+              "dim": "#76BBA3"
+            },
             "collides": "magenta",
             "pop": "#EBCB8B"
           }
@@ -1523,7 +1548,7 @@
             "accent": "#7959A5",
             "accent_light": "#8D5FA2",
             "accent_alt": "#995D8C",
-            "keyword": "#9D4528",
+            "keyword": "#2F8C71",
             "pop": "#A17918",
             "red": "#AA3045",
             "orange": "#9D4528",
@@ -1610,6 +1635,11 @@
               "base": "#378498",
               "bright": "#4D8A9C",
               "dim": "#3F678D"
+            },
+            "keyword": {
+              "base": "#2F8C71",
+              "bright": "#419178",
+              "dim": "#128165"
             },
             "collides": "magenta",
             "pop": "#A17918"

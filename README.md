@@ -3,12 +3,9 @@
 A Neovim colorscheme in seven hues, each with a dark and a light mode, plus
 matching terminal, CSS and JSON palettes.
 
-**Darkfiber is built on [Nord](https://www.nordtheme.com) and
-[nordic.nvim](https://github.com/AlexvZyl/nordic.nvim).** It keeps Nord's gray
-ground and Aurora accents, and nordic.nvim's extended palette and highlight
-groups. What it changes is the hero: Nord's pale-blue Frost can be swapped for
-red, orange, yellow, green, blue or purple. See [Credits](#credits) for exactly
-what comes from where.
+Built on [Nord](https://www.nordtheme.com) and
+[nordic.nvim](https://github.com/AlexvZyl/nordic.nvim); [Credits](#credits) says
+exactly what comes from where.
 
 **Live preview:** https://itszuvalex.github.io/darkfiber/
 
@@ -18,16 +15,16 @@ what comes from where.
 
 | | Colorscheme | Hero | Keywords |
 |---|---|---|---|
-| ![](docs/img/darkfiber-swatch.svg) | `darkfiber` | Nord's Frost, unchanged | Nord orange |
+| ![](docs/img/darkfiber-swatch.svg) | `darkfiber` | frost blues, deep to icy | orange |
 | ![](docs/img/darkfiber-red-swatch.svg) | `darkfiber-red` | crimson, coral, rose | teal |
 | ![](docs/img/darkfiber-orange-swatch.svg) | `darkfiber-orange` | ember, copper, apricot | frost blue |
 | ![](docs/img/darkfiber-yellow-swatch.svg) | `darkfiber-yellow` | lemon, gold, amber | periwinkle |
-| ![](docs/img/darkfiber-green-swatch.svg) | `darkfiber-green` | sage, mint, teal | Nord orange |
-| ![](docs/img/darkfiber-blue-swatch.svg) | `darkfiber-blue` | cobalt, azure, sky | Nord orange |
-| ![](docs/img/darkfiber-purple-swatch.svg) | `darkfiber-purple` | violet, lilac, orchid | Nord orange |
+| ![](docs/img/darkfiber-green-swatch.svg) | `darkfiber-green` | sage, mint, teal | rose |
+| ![](docs/img/darkfiber-blue-swatch.svg) | `darkfiber-blue` | cobalt, azure, sky | coral |
+| ![](docs/img/darkfiber-purple-swatch.svg) | `darkfiber-purple` | violet, lilac, orchid | mint |
 
 Swatches: deep, mid, light and neighbor hero shades, then the keyword color.
-Every variant has a light mode on Nord's Snow Storm: `:set background=light`.
+Every variant has a light mode: `:set background=light`.
 
 <details>
 <summary>Previews of every variant</summary>
@@ -43,17 +40,17 @@ Every variant has a light mode on Nord's Snow Storm: `:set background=light`.
 
 ### How the hues are built
 
-- Nord's Frost is a family, not one color: `blue0` deep, `blue1` mid, `blue2`
+- The frost is a family, not one color: `blue0` deep, `blue1` mid, `blue2`
   lighter and shifted toward cyan, and `cyan` a neighboring hue. Each hero copies
   that shape in OKLCH, so lightness and contrast match across variants.
 - The hero drives functions (`blue2`), comments (`blue1`), properties (`cyan`)
   and the current line number. Foregrounds and borders take a faint tint of it,
-  the way Nord's are tinted blue.
-- Warm and cool stay in balance. Nord pairs a cool hero with warm orange
-  keywords; hot variants flip that and give keywords a cool color opposite the
-  hero. When a hero lands on an Aurora color that a syntax role uses (red
-  macros, yellow types, green strings, purple constants), that role moves out
-  of the way. Diagnostic and git colors never move.
+  the way the originals are tinted blue.
+- Keywords get their own color, roughly opposite the hero: teal, frost blue,
+  periwinkle, rose, coral and mint. Plain Darkfiber keeps nordic.nvim's warm
+  orange keywords. When a hero lands on an Aurora color that a syntax role uses
+  (red macros, yellow types, green strings, purple constants), that role takes
+  the orange the keywords freed. Diagnostic and git colors never move.
 - Light mode inverts the neutrals to Snow Storm and pulls every accent down to
   a lightness that reads on it.
 
@@ -107,7 +104,7 @@ Generated files live in [`extras/`](extras):
 | CSS | `extras/css/darkfiber[-hue].css`, or `darkfiber-all.css` for every variant |
 | JSON | `extras/json/darkfiber.json`: raw palette, semantic roles and ANSI colors |
 
-Terminal palettes keep Nord's blue and cyan for ANSI blue and cyan so CLI tools
+Terminal palettes keep frost blue and cyan for ANSI blue and cyan so CLI tools
 keep their meaning; the hero shows in the cursor and selection.
 
 The CSS exposes one custom property per role (`--df-bg`, `--df-fg`,

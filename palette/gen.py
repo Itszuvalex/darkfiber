@@ -115,11 +115,16 @@ HEROES = {
 }
 VARIANTS = list(HEROES)
 
-# Hot heroes give keywords a cool color opposite them (the inverse of Nord's
-# cool frost + warm orange keywords). Cool heroes keep Nord's orange keywords.
+# Every hue variant gives keywords their own color, roughly opposite the hero,
+# so the most frequent token carries the contrast. Plain Darkfiber keeps
+# nordic.nvim's warm orange keywords. When a keyword color takes over, the
+# syntax role that clashed with the hero moves to the freed orange.
 KEYWORD = {'red': (0.76, 0.075, 195),     # teal
            'orange': 'frost',
-           'yellow': (0.72, 0.085, 275)}  # periwinkle
+           'yellow': (0.72, 0.085, 275),  # periwinkle
+           'green': (0.74, 0.085, 5),     # rose
+           'blue': (0.74, 0.100, 32),     # coral
+           'purple': (0.78, 0.075, 170)}  # mint
 # The aurora color each hero would collide with (see lua/darkfiber/groups/house.lua).
 COLLIDES = {'frost': None, 'red': 'red', 'orange': 'orange', 'yellow': 'yellow',
             'green': 'green', 'blue': None, 'purple': 'magenta'}
@@ -128,13 +133,13 @@ POP = {'frost': 'orange', 'red': 'frost', 'orange': 'frost', 'yellow': 'frost',
        'green': 'orange', 'blue': 'orange', 'purple': 'yellow'}
 
 ABOUT = {
-    'frost':  ('Darkfiber', "Nord's pale-blue frost. The default."),
+    'frost':  ('Darkfiber', 'Frost blues, deep to icy, with warm orange keywords.'),
     'red':    ('Darkfiber Red', 'Crimson, coral and rose, with teal keywords.'),
     'orange': ('Darkfiber Orange', 'Ember, copper and apricot, with frost-blue keywords.'),
     'yellow': ('Darkfiber Yellow', 'Lemon, gold and amber, with periwinkle keywords.'),
-    'green':  ('Darkfiber Green', 'Sage, mint and teal, with orange keywords.'),
-    'blue':   ('Darkfiber Blue', 'Cobalt, azure and sky, with orange keywords.'),
-    'purple': ('Darkfiber Purple', 'Violet, lilac and orchid, with orange keywords.'),
+    'green':  ('Darkfiber Green', 'Sage, mint and teal, with rose keywords.'),
+    'blue':   ('Darkfiber Blue', 'Cobalt, azure and sky, with coral keywords.'),
+    'purple': ('Darkfiber Purple', 'Violet, lilac and orchid, with mint keywords.'),
 }
 
 

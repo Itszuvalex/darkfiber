@@ -2,6 +2,8 @@
 <html lang="en" data-darkfiber="frost">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="/*CSP*/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darkfiber</title>
 <meta name="description" content="Darkfiber: a Neovim colorscheme in seven hues with dark and light modes, built on Nord and nordic.nvim. Terminal, CSS and JSON palettes included.">
@@ -81,13 +83,19 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--df-border);vertical-align:top}
 th{color:var(--df-muted);font-weight:600}
 footer{color:var(--df-muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:14px max(5vw,16px) 0}
+.top a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--df-fg);text-decoration:none}
+.top .brand{font-weight:600}
+.top .repo{padding:0 14px;border:1px solid var(--df-border);border-radius:22px;font:14px "JetBrains Mono",monospace}
 </style>
 </head>
 <body>
+<nav class="top"><a class="brand" href="#">Darkfiber</a><a class="repo" href="https://github.com/Itszuvalex/darkfiber"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Itszuvalex/darkfiber</a></nav>
 <header class="band hero">
   <div>
     <h1>Darkfiber</h1>
-    <p class="lede">A Neovim colorscheme in seven hues, each with a dark and a light mode. It is built openly on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>: same gray ground, with Nord's pale-blue frost swapped for the hue you pick.</p>
+    <p class="lede">A Neovim colorscheme in seven hues, each with a dark and a light mode. Pick a hero hue; keywords take a color opposite it. Built on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install</a>
       <a class="btn" href="https://github.com/Itszuvalex/darkfiber">GitHub</a>
@@ -157,15 +165,15 @@ body { background: var(--df-bg); color: var(--df-fg); }</pre><button type="butto
     <div>
       <p>What Darkfiber adds:</p>
       <ul>
-        <li>Six hero hues, built in OKLCH so each copies the shape of Nord's Frost: deep, mid, light and a neighboring hue.</li>
-        <li>A light mode for every variant, on Nord's Snow Storm.</li>
+        <li>Six hero hues, built in OKLCH so each copies the frost's shape: deep, mid, light and a neighboring hue.</li>
+        <li>A light mode for every variant.</li>
         <li>A warm/cool rule: hot variants get cool keywords (teal, frost blue, periwinkle), and any syntax role that would clash with the hero moves out of the way.</li>
         <li>Terminal, CSS and JSON exports generated from the same source.</li>
       </ul>
     </div>
   </div>
 </section>
-<footer class="band rule">MIT licensed. Nord and nordic.nvim notices are kept in <a href="https://github.com/Itszuvalex/darkfiber/blob/main/LICENSE">LICENSE</a>.</footer>
+<footer class="band rule foot"><span>Source, issues and releases: <a href="https://github.com/Itszuvalex/darkfiber">Itszuvalex/darkfiber on GitHub</a></span><span>MIT licensed; upstream notices in <a href="https://github.com/Itszuvalex/darkfiber/blob/main/LICENSE">LICENSE</a>.</span></footer>
 
 <script>
 {

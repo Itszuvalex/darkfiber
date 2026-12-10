@@ -5,7 +5,7 @@
 
 Every color in the previews is what Neovim resolved after loading the scheme.
 """
-import html, json, os, re, shutil, sys
+import base64, hashlib, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HL = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'build', 'highlights.json')))
@@ -114,6 +114,14 @@ site = {
                  for v in VARIANTS],
 }
 tpl = open(os.path.join(ROOT, 'scripts', 'site.tpl.html'), encoding='utf-8').read()
-write('docs/index.html', tpl.replace('/*DATA*/', json.dumps(site, ensure_ascii=False, separators=(',', ':'))))
+page = tpl.replace('/*DATA*/', json.dumps(site, ensure_ascii=False, separators=(',', ':')))
+# Lock the page down: the one inline script by hash, nothing loaded from other
+# origins but Google Fonts. Inline styles stay allowed because the previews color spans with them.
+scripts = re.findall(r'<script>(.*?)</script>', page, re.S)
+hashes = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() for s in scripts)
+csp = ("default-src 'none'; script-src %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "img-src 'self' data:; font-src https://fonts.gstatic.com; connect-src 'none'; base-uri 'none'; "
+       "form-action 'none'" % hashes)
+write('docs/index.html', page.replace('/*CSP*/', csp))
 write('docs/.nojekyll', '')
 print('site: docs/index.html,', len(VARIANTS), 'variants')
