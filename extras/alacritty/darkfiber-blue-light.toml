@@ -4,29 +4,29 @@ background = "#E5E9F0"
 foreground = "#383E45"
 
 [colors.cursor]
-cursor = "#007CB7"
+cursor = "#006EA3"
 text = "#E5E9F0"
 
 [colors.selection]
-background = "#CEC29C"
+background = "#C3BA9C"
 text = "#242933"
 
 [colors.normal]
 black = "#1E222A"
 red = "#AA3045"
-green = "#628343"
-yellow = "#A17918"
+green = "#517132"
+yellow = "#866200"
 blue = "#3F678D"
 magenta = "#7F5177"
-cyan = "#378498"
+cyan = "#227286"
 white = "#A3ADBD"
 
 [colors.bright]
 black = "#60738C"
 red = "#A23B4B"
-green = "#6F8B55"
-yellow = "#9C7B34"
-blue = "#378498"
-magenta = "#855E7F"
-cyan = "#4D8A9C"
+green = "#55703B"
+yellow = "#846318"
+blue = "#227286"
+magenta = "#835D7E"
+cyan = "#337182"
 white = "#BCC4D1"

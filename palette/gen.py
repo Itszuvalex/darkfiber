@@ -69,6 +69,25 @@ def darken_for_light(hexv, dL=0.20, cmul=1.30, minL=0.50, maxL=0.60):
     L, C, h = hex_to_oklch(hexv)
     return oklch(min(maxL, max(minL, L - dL)), C * cmul, h)
 
+def shift_L(hexv, d):
+    L, C, h = hex_to_oklch(hexv)
+    return oklch(L + d, C, h)
+
+def contrast(a, b):
+    ya, yb = (sum(w * srgb_to_lin(int(x.lstrip('#')[i:i + 2], 16) / 255) for w, i in ((0.2126, 0), (0.7152, 2), (0.0722, 4)))
+              for x in (a, b))
+    hi, lo = max(ya, yb), min(ya, yb)
+    return (hi + 0.05) / (lo + 0.05)
+
+def ensure_contrast(hexv, bg, target):
+    """Darken (OKLCH lightness only, hue kept) until hexv reads at `target`:1 on bg."""
+    L, C, h = hex_to_oklch(hexv)
+    out = hexv
+    while contrast(out, bg) < target and L > 0.15:
+        L -= 0.005
+        out = oklch(L, C, h)
+    return out
+
 # ---------- Nord, with nordic.nvim's extended shades ----------
 NORD = {
     'black0': '#191D24', 'black1': '#1E222A', 'black2': '#222630',
@@ -88,7 +107,13 @@ NORD = {
 AURORA = ['red', 'orange', 'yellow', 'green', 'magenta']
 FROST = {'base': NORD['blue2'], 'bright': '#9DCCDA', 'dim': NORD['blue1']}
 
-# Light mode: Nord's Snow Storm as paper, Polar Night as ink.
+# Light mode: Nord's Snow Storm as paper, Polar Night as ink. Every text accent
+# is darkened as far as it needs to read at LIGHT_MIN_CONTRAST:1 (WCAG AA) on
+# the paper. LIGHT_DIM lowers the paper's OKLCH lightness (0 keeps Snow Storm,
+# bg #E5E9F0 at L 0.93, already on the dim side of light themes).
+LIGHT_DIM = 0.0
+LIGHT_MIN_CONTRAST = 4.5
+LIGHT_PAPER = ('black0', 'black1', 'black2', 'gray1', 'gray2', 'gray3', 'gray4')
 LIGHT_NEUTRALS = {
     'black0': '#D3D9E3', 'black1': '#E5E9F0', 'black2': '#DCE1E9',
     'gray1': '#D8DEE9', 'gray2': '#CBD2DD', 'gray3': '#BCC4D1', 'gray4': '#A3ADBD',
@@ -165,7 +190,8 @@ def build(name, mode):
         frost = dict(FROST)
         p.update(darkblack='#101520', float_bg='#242933', ink='#191D24')
     else:
-        p.update(LIGHT_NEUTRALS)
+        p.update({k: shift_L(v, -LIGHT_DIM) if LIGHT_DIM and k in LIGHT_PAPER else v
+                  for k, v in LIGHT_NEUTRALS.items()})
         p['white0_normal'] = oklch(0.33, 0.025, hue)
         p['white0_reduce_blue'] = oklch(0.36, 0.015, hue)
         p['gray5'] = oklch(0.55, 0.045, hue)
@@ -179,7 +205,8 @@ def build(name, mode):
         for a in AURORA:
             p[a] = {k: darken_for_light(v) for k, v in NORD[a].items()}
         frost = {k: darken_for_light(v) for k, v in FROST.items()}
-        p.update(darkblack='#DAE0E8', float_bg='#DDE2EA', ink='#191D24')
+        paper = (lambda c: shift_L(c, -LIGHT_DIM)) if LIGHT_DIM else (lambda c: c)
+        p.update(darkblack=paper('#DAE0E8'), float_bg=paper('#DDE2EA'), ink='#191D24')
 
     p['frost'] = frost
     kw = KEYWORD.get(name)
@@ -188,6 +215,15 @@ def build(name, mode):
     elif kw:
         k = family(*kw)
         p['keyword'] = k if mode == 'dark' else {n: darken_for_light(v) for n, v in k.items()}
+    if mode == 'light':
+        bg = p['black1']
+        fix = lambda c: ensure_contrast(c, bg, LIGHT_MIN_CONTRAST)
+        for k in ('blue0', 'blue1', 'blue2'):
+            p[k] = fix(p[k])
+        for k in ['cyan', 'frost', 'keyword'] + AURORA:
+            if k in p:
+                p[k] = {n: fix(c) for n, c in p[k].items()}
+        p['gray5'] = ensure_contrast(p['gray5'], bg, 3.0)  # line numbers, borders: UI, not body text
     p['collides'] = COLLIDES[name]
     p['pop'] = frost['base'] if POP[name] == 'frost' else p[POP[name]]['base']
     return p
