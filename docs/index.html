@@ -25,6 +25,9 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .rule{border-top:1px solid var(--df-border)}
 h1{font-size:clamp(44px,7vw,72px);line-height:1;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
 h2{font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px}.vhead h2{margin:0}
+.load{font-size:14px;color:var(--df-muted);white-space:nowrap}
+.vabout{margin:0 0 18px;min-height:1.6em}
 h3{font-size:18px;margin:24px 0 8px}
 p{max-width:68ch}
 .muted{color:var(--df-muted)}
@@ -92,8 +95,8 @@ footer{color:var(--df-muted);font-size:14px}
 </header>
 
 <section class="band rule" id="preview">
-  <h2 id="vtitle">Darkfiber</h2>
-  <p class="muted" id="vabout"></p>
+  <div class="vhead"><h2 id="vtitle">Darkfiber</h2><code class="load" id="vload">:colorscheme darkfiber</code></div>
+  <p class="muted vabout" id="vabout"></p>
   <div class="picker" id="picker" role="group" aria-label="Variant"></div>
   <div class="panes" id="panes"></div>
   <div class="sw" id="sw" aria-label="Palette swatches; select one to copy its hex"></div>
@@ -211,7 +214,8 @@ function render() {
   const v = byKey[cur];
   root.dataset.darkfiber = cur;
   document.getElementById('vtitle').textContent = v.title;
-  document.getElementById('vabout').textContent = `${v.about} Load it with :colorscheme ${v.modes.dark.id}.`;
+  document.getElementById('vabout').textContent = v.about;
+  document.getElementById('vload').textContent = ':colorscheme ' + v.modes.dark.id;
   document.getElementById('picker').innerHTML = D.variants.map(x =>
     `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.modes.dark.roles.accent_light}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
     `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
