@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-darkfiber="frost">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkfiber</title>
+<meta name="description" content="Darkfiber: a Neovim colorscheme in seven hues with dark and light modes, built on Nord and nordic.nvim. Terminal, CSS and JSON palettes included.">
+<link rel="stylesheet" href="darkfiber.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and technical; the palette is the show.
+   IDEA: dark fiber, unlit strands that carry light. Each variant is a lit strand.
+   PICTURE: a bundle of seven fibers; the chosen one glows, and the whole page re-lights in its colors.
+   COLOUR and TYPE: the page wears Darkfiber's own CSS tokens; IBM Plex Sans + JetBrains Mono.
+   LAYOUT: hero with the fiber bundle, variant strip, live editor panes, gallery, install, credits. */
+:root{color-scheme:dark}
+:root[data-darkfiber-mode=light]{color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-darkfiber-mode=dark]){color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--df-bg);color:var(--df-fg);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:var(--df-accent-light)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1280px;margin:0 auto}
+.rule{border-top:1px solid var(--df-border)}
+h1{font-size:clamp(44px,7vw,72px);line-height:1;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:18px;margin:24px 0 8px}
+p{max-width:68ch}
+.muted{color:var(--df-muted)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--df-border)}
+.btn.primary{background:var(--df-accent);color:var(--df-on-accent);border-color:transparent}
+.btn:not(.primary){color:var(--df-fg)}
+.fiber{position:relative;aspect-ratio:12/7;width:100%}
+.fiber svg{position:absolute;inset:0;width:100%;height:100%}
+.strand{cursor:pointer}
+.strand path.core{transition:stroke-width .25s,opacity .25s}
+.pulse{animation:run 3.2s linear infinite}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-900}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:inherit;font-size:15px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%}
+.chip[aria-pressed=true]{border-color:var(--df-accent-light);box-shadow:0 0 0 1px var(--df-accent-light) inset}
+.seg{margin-left:auto;display:inline-flex;border:1px solid var(--df-border);border-radius:22px;overflow:hidden}
+.seg button{min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--df-fg);font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--df-surface-alt)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--df-pop);outline-offset:2px}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:980px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{border-radius:10px;overflow:hidden;border:1px solid var(--df-border)}
+.tabs{display:flex;justify-content:space-between;padding:7px 12px;font:12px "JetBrains Mono",monospace}
+.pane pre{margin:0;padding:8px 0;font-size:13px;line-height:1.6;overflow-x:auto}
+.ln{display:flex;white-space:pre;padding-right:16px;min-width:max-content}
+.no{display:inline-block;width:4.2ch;text-align:right;padding-right:1.6ch;flex:none}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:18px}
+.sw button{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0;background:none;color:var(--df-fg);font:12px "JetBrains Mono",monospace;cursor:pointer;text-align:left}
+.sw b{height:34px;border-radius:6px;border:1px solid var(--df-border)}
+.sw span{color:var(--df-muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--df-surface);border:1px solid var(--df-border);border-radius:12px;padding:14px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.card img{width:100%;height:auto;display:block;border-radius:8px}
+.card h3{margin:10px 0 2px;display:flex;align-items:center;gap:10px}
+.card p{margin:0;color:var(--df-muted);font-size:15px}
+.code{position:relative;background:var(--df-bg-dark);border:1px solid var(--df-border);border-radius:10px;margin:10px 0 18px}
+.code pre{margin:0;padding:14px 16px;font-size:14px;overflow-x:auto;color:var(--df-fg)}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:13px inherit;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--df-border);vertical-align:top}
+th{color:var(--df-muted);font-weight:600}
+footer{color:var(--df-muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div>
+    <h1>Darkfiber</h1>
+    <p class="lede">A Neovim colorscheme in seven hues, each with a dark and a light mode. It is built openly on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>: same gray ground, with Nord's pale-blue frost swapped for the hue you pick.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href="https://github.com/Itszuvalex/darkfiber">GitHub</a>
+      <a class="btn" href="#credits">Credits</a>
+    </div>
+  </div>
+  <div class="fiber" aria-label="Seven fiber strands, one per variant; select one to preview it"><svg id="fiber" viewBox="0 0 600 350" role="img"></svg></div>
+</header>
+
+<section class="band rule" id="preview">
+  <h2 id="vtitle">Darkfiber</h2>
+  <p class="muted" id="vabout"></p>
+  <div class="picker" id="picker" role="group" aria-label="Variant"></div>
+  <div class="panes" id="panes"></div>
+  <div class="sw" id="sw" aria-label="Palette swatches; select one to copy its hex"></div>
+</section>
+
+<section class="band rule" id="gallery-band">
+  <h2>Every variant</h2>
+  <p class="muted">Dark and light side by side, rendered from the highlights Neovim resolved for each scheme.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="band rule" id="install">
+  <h2>Install</h2>
+  <div class="cols">
+    <div>
+      <h3>Neovim (lazy.nvim)</h3>
+      <div class="code"><pre id="c1">{
+  'Itszuvalex/darkfiber',
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require('darkfiber').setup({})
+    vim.cmd.colorscheme('darkfiber')
+  end,
+}</pre><button type="button" data-copy="c1">Copy</button></div>
+      <p>Pick a variant with <code>:colorscheme darkfiber-orange</code> (or red, yellow, green, blue, purple). Every scheme follows <code>'background'</code>: <code>:set background=light</code> switches to its light mode. For lualine, use <code>theme = 'darkfiber'</code>.</p>
+      <p><code>setup()</code> takes nordic.nvim's options, including <code>on_palette</code>, <code>after_palette</code> and <code>on_highlight</code>, so an existing nordic config mostly carries over.</p>
+    </div>
+    <div>
+      <h3>Everything else</h3>
+      <table>
+        <tr><th>Target</th><th>File</th></tr>
+        <tr><td>Ghostty</td><td><code>extras/ghostty/darkfiber[-hue][-light]</code></td></tr>
+        <tr><td>kitty</td><td><code>extras/kitty/*.conf</code></td></tr>
+        <tr><td>Alacritty</td><td><code>extras/alacritty/*.toml</code></td></tr>
+        <tr><td>Windows Terminal</td><td><code>extras/windows-terminal/darkfiber.json</code></td></tr>
+        <tr><td>Web and GTK-style apps</td><td><code>extras/css/darkfiber-all.css</code>, one <code>--df-*</code> property per role</td></tr>
+        <tr><td>Anything</td><td><code>extras/json/darkfiber.json</code>: raw palette, roles and ANSI colors</td></tr>
+      </table>
+      <div class="code"><pre id="c2">&lt;link rel="stylesheet" href="darkfiber-all.css"&gt;
+&lt;html data-darkfiber="orange"&gt;  &lt;!-- light follows the OS --&gt;
+body { background: var(--df-bg); color: var(--df-fg); }</pre><button type="button" data-copy="c2">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="credits">
+  <h2>Built on Nord and nordic.nvim</h2>
+  <div class="cols">
+    <div>
+      <p><a href="https://www.nordtheme.com">Nord</a> by Sven Greb (Arctic Ice Studio, MIT) is the base: the Polar Night grays, the Snow Storm whites, the pale-blue Frost and the Aurora accents. Plain Darkfiber keeps Nord's Frost unchanged.</p>
+      <p><a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a> by Alexander van Zyl (MIT) is the Neovim layer Darkfiber grew out of. Its extended palette, its option names, and its native, Tree-sitter and plugin highlight groups are adapted here with credit in every file.</p>
+    </div>
+    <div>
+      <p>What Darkfiber adds:</p>
+      <ul>
+        <li>Six hero hues, built in OKLCH so each copies the shape of Nord's Frost: deep, mid, light and a neighboring hue.</li>
+        <li>A light mode for every variant, on Nord's Snow Storm.</li>
+        <li>A warm/cool rule: hot variants get cool keywords (teal, frost blue, periwinkle), and any syntax role that would clash with the hero moves out of the way.</li>
+        <li>Terminal, CSS and JSON exports generated from the same source.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer class="band rule">MIT licensed. Nord and nordic.nvim notices are kept in <a href="https://github.com/Itszuvalex/darkfiber/blob/main/LICENSE">LICENSE</a>.</footer>
+
+<script>
+{
+const D = {"lines":[[["c","// Look up a color, falling back to the theme default."]],[["k","use"],[""," "],["mod","std"],["o","::"],["mod","collections"],["o","::"],["t","HashMap"],["d",";"]],[],[["k","const"],[""," "],["cn","DEFAULT"],["d",":"],[""," "],["t","u32"],[""," "],["o","="],[""," "],["n","0x1E222A"],["d",";"]],[],[["a","#[derive(Debug, Clone)]"]],[["k","pub"],[""," "],["k","struct"],[""," "],["t","Palette"],[""," "],["d","{"]],[["","    "],["p","name"],["d",":"],[""," "],["t","String"],["d",","]],[["","    "],["p","colors"],["d",":"],[""," "],["t","HashMap"],["d","<"],["o","&"],["sp","'static"],[""," "],["t","str"],["d",","],[""," "],["t","u32"],["d",">,"]],[["d","}"]],[],[["k","impl"],[""," "],["t","Palette"],[""," "],["d","{"]],[["","    "],["k","pub"],[""," "],["k","fn"],[""," "],["f","get"],["d","("],["o","&"],["sb","self"],["d",","],[""," "],["pa","key"],["d",":"],[""," "],["o","&"],["t","str"],["d",")"],[""," "],["o","->"],[""," "],["t","u32"],[""," "],["d","{"]],[["","        "],["k","match"],[""," "],["sb","self"],["d","."],["p","colors"],["d","."],["f","get"],["d","("],["pa","key"],["d",")"],[""," "],["d","{"]],[["","            "],["t","Some"],["d","("],["o","&"],["","c"],["d",")"],[""," "],["o","=>"],[""," c"],["d",","]],[["","            "],["t","None"],[""," "],["o","=>"],[""," "],["d","{"]],[["","                "],["m","println!"],["d","("],["s","\"{}: no "],["sp","{key}"],["s","\""],["d",","],[""," "],["sb","self"],["d","."],["p","name"],["d",");"]],[["","                "],["cn","DEFAULT"]],[["","            "],["d","}"]],[["","        "],["d","}"]],[["","    "],["d","}"]],[["d","}"]]],"role":{"c":"Comment","k":"Keyword","f":"Function","t":"Type","n":"Number","cn":"Constant","s":"String","m":"Macro","a":"@attribute","mod":"@module","p":"@property","pa":"@parameter","sb":"@variable.builtin","d":"Delimiter","o":"Operator","sp":"Special"},"cursor":13,"variants":[{"key":"frost","title":"Darkfiber","about":"Nord's pale-blue frost. The default.","modes":{"dark":{"id":"darkfiber","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#C0C8D8"},"@property":{"fg":"#8FBCBB"},"@variable.builtin":{"fg":"#5E81AC"},"Comment":{"italic":true,"fg":"#81A1C1"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#88C0D0"},"Delimiter":{"italic":true,"fg":"#CB775D"},"Function":{"fg":"#88C0D0"},"Keyword":{"fg":"#D08770"},"LineNr":{"fg":"#60728A"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#C0C8D8"},"NormalFloat":{"bg":"#242933","fg":"#C0C8D8"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#C0C8D8"},"Search":{"bold":true,"bg":"#D08770","fg":"#191D24"},"Special":{"fg":"#81A1C1"},"StatusLine":{"bg":"#191D24","fg":"#60728A"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#60728A","fg":"#C0C8D8","fg_bright":"#D8DEE9","muted":"#60728A","accent_deep":"#5E81AC","accent":"#81A1C1","accent_light":"#88C0D0","accent_alt":"#8FBCBB","keyword":"#D08770","pop":"#D08770","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#88C0D0","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#373E45"},"@property":{"fg":"#3F8180"},"@variable.builtin":{"fg":"#315C8F"},"Comment":{"italic":true,"fg":"#476F96"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#228197"},"Delimiter":{"italic":true,"fg":"#A53C19"},"Function":{"fg":"#228197"},"Keyword":{"fg":"#9D4528"},"LineNr":{"fg":"#5D748B"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#373E45"},"NormalFloat":{"bg":"#DDE2EA","fg":"#373E45"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#373E45"},"Search":{"bold":true,"bg":"#9D4528","fg":"#191D24"},"Special":{"fg":"#476F96"},"StatusLine":{"bg":"#D3D9E3","fg":"#5D748B"},"String":{"fg":"#628343"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#5D748B","fg":"#373E45","fg_bright":"#242933","muted":"#5D748B","accent_deep":"#315C8F","accent":"#476F96","accent_light":"#228197","accent_alt":"#3F8180","keyword":"#9D4528","pop":"#9D4528","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#228197","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"red","title":"Darkfiber Red","about":"Crimson, coral and rose, with teal keywords.","modes":{"dark":{"id":"darkfiber-red","hl":{"@attribute":{"fg":"#D08770"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#CFC6C6"},"@property":{"fg":"#D3A1B5"},"@variable.builtin":{"fg":"#AE615F"},"Comment":{"italic":true,"fg":"#C98284"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#DFA6AF"},"Delimiter":{"italic":true,"fg":"#64B4B4"},"Function":{"fg":"#DFA6AF"},"Keyword":{"fg":"#75C0C0"},"LineNr":{"fg":"#8B6B6C"},"Macro":{"fg":"#D08770"},"Normal":{"bg":"#1E222A","fg":"#CFC6C6"},"NormalFloat":{"bg":"#242933","fg":"#CFC6C6"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#CFC6C6"},"Search":{"bold":true,"bg":"#88C0D0","fg":"#191D24"},"Special":{"fg":"#C98284"},"StatusLine":{"bg":"#191D24","fg":"#8B6B6C"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#8B6B6C","fg":"#CFC6C6","fg_bright":"#E5DBDB","muted":"#8B6B6C","accent_deep":"#AE615F","accent":"#C98284","accent_light":"#DFA6AF","accent_alt":"#D3A1B5","keyword":"#75C0C0","pop":"#88C0D0","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#DFA6AF","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-red-light","hl":{"@attribute":{"fg":"#9D4528"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#453A3A"},"@property":{"fg":"#9D5D7A"},"@variable.builtin":{"fg":"#94383A"},"Comment":{"italic":true,"fg":"#A34D52"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#A55A69"},"Delimiter":{"italic":true,"fg":"#007879"},"Function":{"fg":"#A55A69"},"Keyword":{"fg":"#008586"},"LineNr":{"fg":"#8A6768"},"Macro":{"fg":"#9D4528"},"Normal":{"bg":"#E5E9F0","fg":"#453A3A"},"NormalFloat":{"bg":"#DDE2EA","fg":"#453A3A"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#453A3A"},"Search":{"bold":true,"bg":"#378498","fg":"#191D24"},"Special":{"fg":"#A34D52"},"StatusLine":{"bg":"#D3D9E3","fg":"#8A6768"},"String":{"fg":"#628343"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#8A6768","fg":"#453A3A","fg_bright":"#242933","muted":"#8A6768","accent_deep":"#94383A","accent":"#A34D52","accent_light":"#A55A69","accent_alt":"#9D5D7A","keyword":"#008586","pop":"#378498","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#A55A69","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"orange","title":"Darkfiber Orange","about":"Ember, copper and apricot, with frost-blue keywords.","modes":{"dark":{"id":"darkfiber-orange","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#CEC7C3"},"@property":{"fg":"#D79E8F"},"@variable.builtin":{"fg":"#B87252"},"Comment":{"italic":true,"fg":"#D3946E"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#E3AE83"},"Delimiter":{"italic":true,"fg":"#81A1C1"},"Function":{"fg":"#E3AE83"},"Keyword":{"fg":"#88C0D0"},"LineNr":{"fg":"#886E5F"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#CEC7C3"},"NormalFloat":{"bg":"#242933","fg":"#CEC7C3"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#CEC7C3"},"Search":{"bold":true,"bg":"#88C0D0","fg":"#191D24"},"Special":{"fg":"#D3946E"},"StatusLine":{"bg":"#191D24","fg":"#886E5F"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#886E5F","fg":"#CEC7C3","fg_bright":"#E4DCD8","muted":"#886E5F","accent_deep":"#B87252","accent":"#D3946E","accent_light":"#E3AE83","accent_alt":"#D79E8F","keyword":"#88C0D0","pop":"#88C0D0","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#E3AE83","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-orange-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#443B36"},"@property":{"fg":"#A75D4B"},"@variable.builtin":{"fg":"#913E10"},"Comment":{"italic":true,"fg":"#A0551E"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#A86015"},"Delimiter":{"italic":true,"fg":"#3F678D"},"Function":{"fg":"#A86015"},"Keyword":{"fg":"#378498"},"LineNr":{"fg":"#876B5A"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#443B36"},"NormalFloat":{"bg":"#DDE2EA","fg":"#443B36"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#443B36"},"Search":{"bold":true,"bg":"#378498","fg":"#191D24"},"Special":{"fg":"#A0551E"},"StatusLine":{"bg":"#D3D9E3","fg":"#876B5A"},"String":{"fg":"#628343"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#876B5A","fg":"#443B36","fg_bright":"#242933","muted":"#876B5A","accent_deep":"#913E10","accent":"#A0551E","accent_light":"#A86015","accent_alt":"#A75D4B","keyword":"#378498","pop":"#378498","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#A86015","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"yellow","title":"Darkfiber Yellow","about":"Lemon, gold and amber, with periwinkle keywords.","modes":{"dark":{"id":"darkfiber-yellow","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#D08770"},"@parameter":{"italic":true,"fg":"#CAC9C2"},"@property":{"fg":"#E6B463"},"@variable.builtin":{"fg":"#C9A741"},"Comment":{"italic":true,"fg":"#E0C756"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#F0E488"},"Delimiter":{"italic":true,"fg":"#8894D0"},"Function":{"fg":"#F0E488"},"Keyword":{"fg":"#95A1DA"},"LineNr":{"fg":"#7B755A"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#CAC9C2"},"NormalFloat":{"bg":"#242933","fg":"#CAC9C2"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#CAC9C2"},"Search":{"bold":true,"bg":"#88C0D0","fg":"#191D24"},"Special":{"fg":"#E0C756"},"StatusLine":{"bg":"#191D24","fg":"#7B755A"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#D08770"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#7B755A","fg":"#CAC9C2","fg_bright":"#E0DED7","muted":"#7B755A","accent_deep":"#C9A741","accent":"#E0C756","accent_light":"#F0E488","accent_alt":"#E6B463","keyword":"#95A1DA","pop":"#88C0D0","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#F0E488","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-yellow-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#9D4528"},"@parameter":{"italic":true,"fg":"#3F3D34"},"@property":{"fg":"#C08600"},"@variable.builtin":{"fg":"#9D6D00"},"Comment":{"italic":true,"fg":"#AD8200"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#B28D00"},"Delimiter":{"italic":true,"fg":"#515CA5"},"Function":{"fg":"#B28D00"},"Keyword":{"fg":"#5762A8"},"LineNr":{"fg":"#797254"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#3F3D34"},"NormalFloat":{"bg":"#DDE2EA","fg":"#3F3D34"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#3F3D34"},"Search":{"bold":true,"bg":"#378498","fg":"#191D24"},"Special":{"fg":"#AD8200"},"StatusLine":{"bg":"#D3D9E3","fg":"#797254"},"String":{"fg":"#628343"},"Type":{"fg":"#9D4528"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#797254","fg":"#3F3D34","fg_bright":"#242933","muted":"#797254","accent_deep":"#9D6D00","accent":"#AD8200","accent_light":"#B28D00","accent_alt":"#C08600","keyword":"#5762A8","pop":"#378498","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#B28D00","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"green","title":"Darkfiber Green","about":"Sage, mint and teal, with orange keywords.","modes":{"dark":{"id":"darkfiber-green","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#C5CBC5"},"@property":{"fg":"#8CC5B7"},"@variable.builtin":{"fg":"#5B8E66"},"Comment":{"italic":true,"fg":"#80AC81"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#99CCAA"},"Delimiter":{"italic":true,"fg":"#CB775D"},"Function":{"fg":"#99CCAA"},"Keyword":{"fg":"#D08770"},"LineNr":{"fg":"#667B66"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#C5CBC5"},"NormalFloat":{"bg":"#242933","fg":"#C5CBC5"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#C5CBC5"},"Search":{"bold":true,"bg":"#D08770","fg":"#191D24"},"Special":{"fg":"#80AC81"},"StatusLine":{"bg":"#191D24","fg":"#667B66"},"String":{"fg":"#88C0D0"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#667B66","fg":"#C5CBC5","fg_bright":"#DAE0DA","muted":"#667B66","accent_deep":"#5B8E66","accent":"#80AC81","accent_light":"#99CCAA","accent_alt":"#8CC5B7","keyword":"#D08770","pop":"#D08770","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#99CCAA","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-green-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#383F38"},"@property":{"fg":"#3B9180"},"@variable.builtin":{"fg":"#347645"},"Comment":{"italic":true,"fg":"#4E8751"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#469264"},"Delimiter":{"italic":true,"fg":"#A53C19"},"Function":{"fg":"#469264"},"Keyword":{"fg":"#9D4528"},"LineNr":{"fg":"#617962"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#383F38"},"NormalFloat":{"bg":"#DDE2EA","fg":"#383F38"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#383F38"},"Search":{"bold":true,"bg":"#9D4528","fg":"#191D24"},"Special":{"fg":"#4E8751"},"StatusLine":{"bg":"#D3D9E3","fg":"#617962"},"String":{"fg":"#378498"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#617962","fg":"#383F38","fg_bright":"#242933","muted":"#617962","accent_deep":"#347645","accent":"#4E8751","accent_light":"#469264","accent_alt":"#3B9180","keyword":"#9D4528","pop":"#9D4528","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#469264","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"blue","title":"Darkfiber Blue","about":"Cobalt, azure and sky, with orange keywords.","modes":{"dark":{"id":"darkfiber-blue","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#C5C9CF"},"@property":{"fg":"#7DBFD7"},"@variable.builtin":{"fg":"#4E78C7"},"Comment":{"italic":true,"fg":"#669BDE"},"Constant":{"fg":"#BE9DB8"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#81BFEB"},"Delimiter":{"italic":true,"fg":"#CB775D"},"Function":{"fg":"#81BFEB"},"Keyword":{"fg":"#D08770"},"LineNr":{"fg":"#65768C"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#C5C9CF"},"NormalFloat":{"bg":"#242933","fg":"#C5C9CF"},"Number":{"fg":"#BE9DB8"},"Operator":{"fg":"#C5C9CF"},"Search":{"bold":true,"bg":"#D08770","fg":"#191D24"},"Special":{"fg":"#669BDE"},"StatusLine":{"bg":"#191D24","fg":"#65768C"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#65768C","fg":"#C5C9CF","fg_bright":"#DADEE5","muted":"#65768C","accent_deep":"#4E78C7","accent":"#669BDE","accent_light":"#81BFEB","accent_alt":"#7DBFD7","keyword":"#D08770","pop":"#D08770","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#81BFEB","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-blue-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#383E45"},"@property":{"fg":"#0081A0"},"@variable.builtin":{"fg":"#2354B4"},"Comment":{"italic":true,"fg":"#236BBF"},"Constant":{"fg":"#855E7F"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#007CB7"},"Delimiter":{"italic":true,"fg":"#A53C19"},"Function":{"fg":"#007CB7"},"Keyword":{"fg":"#9D4528"},"LineNr":{"fg":"#60738C"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#383E45"},"NormalFloat":{"bg":"#DDE2EA","fg":"#383E45"},"Number":{"fg":"#855E7F"},"Operator":{"fg":"#383E45"},"Search":{"bold":true,"bg":"#9D4528","fg":"#191D24"},"Special":{"fg":"#236BBF"},"StatusLine":{"bg":"#D3D9E3","fg":"#60738C"},"String":{"fg":"#628343"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#60738C","fg":"#383E45","fg_bright":"#242933","muted":"#60738C","accent_deep":"#2354B4","accent":"#236BBF","accent_light":"#007CB7","accent_alt":"#0081A0","keyword":"#9D4528","pop":"#9D4528","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#007CB7","hint":"#6F8B55","on_accent":"#ECEFF4"}}}},{"key":"purple","title":"Darkfiber Purple","about":"Violet, lilac and orchid, with orange keywords.","modes":{"dark":{"id":"darkfiber-purple","hl":{"@attribute":{"fg":"#BF616A"},"@module":{"fg":"#EBCB8B"},"@parameter":{"italic":true,"fg":"#CAC7CE"},"@property":{"fg":"#CFA0C3"},"@variable.builtin":{"fg":"#826CB0"},"Comment":{"italic":true,"fg":"#A38BC8"},"Constant":{"fg":"#9DCCDA"},"CursorLine":{"bg":"#101520"},"CursorLineNr":{"bold":true,"fg":"#CAA9DA"},"Delimiter":{"italic":true,"fg":"#CB775D"},"Function":{"fg":"#CAA9DA"},"Keyword":{"fg":"#D08770"},"LineNr":{"fg":"#796F88"},"Macro":{"fg":"#BF616A"},"Normal":{"bg":"#1E222A","fg":"#CAC7CE"},"NormalFloat":{"bg":"#242933","fg":"#CAC7CE"},"Number":{"fg":"#9DCCDA"},"Operator":{"fg":"#CAC7CE"},"Search":{"bold":true,"bg":"#EBCB8B","fg":"#191D24"},"Special":{"fg":"#A38BC8"},"StatusLine":{"bg":"#191D24","fg":"#796F88"},"String":{"fg":"#A3BE8C"},"Type":{"fg":"#EBCB8B"}},"roles":{"bg":"#1E222A","bg_dark":"#191D24","surface":"#242933","surface_alt":"#3B4252","cursorline":"#101520","selection":"#504A3C","border":"#4C566A","border_strong":"#796F88","fg":"#CAC7CE","fg_bright":"#DFDCE4","muted":"#796F88","accent_deep":"#826CB0","accent":"#A38BC8","accent_light":"#CAA9DA","accent_alt":"#CFA0C3","keyword":"#D08770","pop":"#EBCB8B","red":"#BF616A","orange":"#D08770","yellow":"#EBCB8B","green":"#A3BE8C","magenta":"#B48EAD","frost":"#88C0D0","error":"#C5727A","warning":"#EBCB8B","success":"#A3BE8C","info":"#CAA9DA","hint":"#B1C89D","on_accent":"#191D24"}},"light":{"id":"darkfiber-purple-light","hl":{"@attribute":{"fg":"#AA3045"},"@module":{"fg":"#A17918"},"@parameter":{"italic":true,"fg":"#3E3B44"},"@property":{"fg":"#995D8C"},"@variable.builtin":{"fg":"#65479A"},"Comment":{"italic":true,"fg":"#7959A5"},"Constant":{"fg":"#4D8A9C"},"CursorLine":{"bg":"#DAE0E8"},"CursorLineNr":{"bold":true,"fg":"#8D5FA2"},"Delimiter":{"italic":true,"fg":"#A53C19"},"Function":{"fg":"#8D5FA2"},"Keyword":{"fg":"#9D4528"},"LineNr":{"fg":"#766C88"},"Macro":{"fg":"#AA3045"},"Normal":{"bg":"#E5E9F0","fg":"#3E3B44"},"NormalFloat":{"bg":"#DDE2EA","fg":"#3E3B44"},"Number":{"fg":"#4D8A9C"},"Operator":{"fg":"#3E3B44"},"Search":{"bold":true,"bg":"#A17918","fg":"#191D24"},"Special":{"fg":"#7959A5"},"StatusLine":{"bg":"#D3D9E3","fg":"#766C88"},"String":{"fg":"#628343"},"Type":{"fg":"#A17918"}},"roles":{"bg":"#E5E9F0","bg_dark":"#D3D9E3","surface":"#DDE2EA","surface_alt":"#D8DEE9","cursorline":"#DAE0E8","selection":"#CEC29C","border":"#BCC4D1","border_strong":"#766C88","fg":"#3E3B44","fg_bright":"#242933","muted":"#766C88","accent_deep":"#65479A","accent":"#7959A5","accent_light":"#8D5FA2","accent_alt":"#995D8C","keyword":"#9D4528","pop":"#A17918","red":"#AA3045","orange":"#9D4528","yellow":"#A17918","green":"#628343","magenta":"#7F5177","frost":"#378498","error":"#A23B4B","warning":"#A17918","success":"#628343","info":"#8D5FA2","hint":"#6F8B55","on_accent":"#ECEFF4"}}}}]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byKey = Object.fromEntries(D.variants.map(v => [v.key, v]));
+const root = document.documentElement;
+let cur = 'frost';
+let mode = '';
+const sty = g => g ? (g.fg ? `color:${g.fg};` : '') + (g.bg ? `background:${g.bg};` : '') + (g.italic ? 'font-style:italic;' : '') + (g.bold ? 'font-weight:700;' : '') : '';
+
+function pane(v, m) {
+  const M = byKey[v].modes[m], H = M.hl;
+  const rows = D.lines.map((toks, i) => {
+    const c = i === D.cursor;
+    const body = toks.map(([r, t]) => {
+      let g = r ? H[D.role[r]] : null;
+      if (t === 'DEFAULT') g = Object.assign({}, g, H.Search);
+      return g ? `<span style="${sty(g)}">${esc(t)}</span>` : esc(t);
+    }).join('');
+    return `<div class="ln" style="${c ? 'background:' + H.CursorLine.bg : ''}"><span class="no" style="${sty(c ? H.CursorLineNr : H.LineNr)}">${i + 1}</span><span>${body || ' '}</span></div>`;
+  }).join('');
+  return `<div class="pane" style="background:${H.Normal.bg};color:${H.Normal.fg}">
+    <div class="tabs" style="background:${H.NormalFloat.bg};color:${H.LineNr.fg}"><span>palette.rs</span><span>${esc(M.id)}</span></div>
+    <pre>${rows}</pre></div>`;
+}
+
+const SW = [['accent_deep','deep'],['accent','mid'],['accent_light','light'],['accent_alt','neighbor'],['keyword','keyword'],['pop','pop'],
+            ['red','red'],['orange','orange'],['yellow','yellow'],['green','green'],['magenta','magenta'],['bg','bg'],['surface','surface'],['fg','fg']];
+
+function fiber() {
+  const s = document.getElementById('fiber');
+  const n = D.variants.length;
+  s.innerHTML = `<defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>` +
+    D.variants.map((v, i) => {
+      const y0 = 40 + i * 45, y1 = 160 + i * 5;
+      const col = v.modes.dark.roles.accent_light;
+      const d = `M -10 ${y0} C 180 ${y0}, 260 ${y1}, 330 ${y1} S 520 ${y0 * 0.6 + 70}, 610 ${y0 * 0.6 + 70}`;
+      const on = v.key === cur;
+      return `<g class="strand" data-v="${v.key}" tabindex="0" role="button" aria-label="${esc(v.title)}">
+        <path d="${d}" fill="none" stroke="transparent" stroke-width="22"/>
+        <path class="core" d="${d}" fill="none" stroke="${col}" stroke-width="${on ? 5 : 2.5}" opacity="${on ? 1 : .35}" stroke-linecap="round"/>
+        ${on ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="10" opacity=".55" filter="url(#glow)"/>
+        <path class="pulse" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 860" opacity=".8"/>` : ''}
+      </g>`;
+    }).join('');
+}
+
+function render() {
+  const v = byKey[cur];
+  root.dataset.darkfiber = cur;
+  document.getElementById('vtitle').textContent = v.title;
+  document.getElementById('vabout').textContent = `${v.about} Load it with :colorscheme ${v.modes.dark.id}.`;
+  document.getElementById('picker').innerHTML = D.variants.map(x =>
+    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.modes.dark.roles.accent_light}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
+    `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
+      `<button type="button" data-mode="${m}" aria-pressed="${m === mode}">${m || 'Auto'}</button>`).join('')}</span>`;
+  document.getElementById('panes').innerHTML = pane(cur, 'dark') + pane(cur, 'light');
+  const dark = v.modes.dark.roles, light = v.modes.light.roles;
+  document.getElementById('sw').innerHTML = SW.map(([k, label]) =>
+    `<button type="button" data-hex="${dark[k]}" title="Copy ${dark[k]}"><b style="background:linear-gradient(90deg,${dark[k]} 60%,${light[k]} 60%)"></b>${label}<span>${dark[k]} / ${light[k]}</span></button>`).join('');
+  fiber();
+}
+
+document.getElementById('gallery').innerHTML = D.variants.map(v =>
+  `<button class="card" type="button" data-v="${v.key}"><img src="img/${v.modes.dark.id}.svg" alt="${esc(v.title)}: the same Rust snippet in dark and light" loading="lazy" width="1140" height="514">
+   <h3><img src="img/${v.modes.dark.id}-swatch.svg" alt="" style="width:auto;height:18px;border-radius:0">${esc(v.title)}</h3><p>${esc(v.about)}</p></button>`).join('');
+
+const pick = k => { if (byKey[k]) { cur = k; history.replaceState(null, '', k === 'frost' ? '#' : '#' + k); render(); } };
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-v],[data-mode],[data-hex],[data-copy]');
+  if (!t) return;
+  if (t.dataset.v) { pick(t.dataset.v); if (t.classList.contains('card')) document.getElementById('preview').scrollIntoView({behavior: 'smooth'}); }
+  else if (t.dataset.mode !== undefined) { mode = t.dataset.mode; if (mode) root.dataset.darkfiberMode = mode; else delete root.dataset.darkfiberMode; render(); }
+  else {
+    const text = t.dataset.hex || document.getElementById(t.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); flash(t, 'Copied'); } catch { flash(t, 'Copy failed'); }
+  }
+});
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.strand'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.v); } });
+function flash(el, msg) { const span = el.querySelector('span') || el; const old = span.textContent; span.textContent = msg; setTimeout(() => span.textContent = old, 1200); }
+const fromHash = () => pick(byKey[location.hash.slice(1)] ? location.hash.slice(1) : 'frost');
+addEventListener('hashchange', fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

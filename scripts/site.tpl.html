@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-darkfiber="frost">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkfiber</title>
+<meta name="description" content="Darkfiber: a Neovim colorscheme in seven hues with dark and light modes, built on Nord and nordic.nvim. Terminal, CSS and JSON palettes included.">
+<link rel="stylesheet" href="darkfiber.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and technical; the palette is the show.
+   IDEA: dark fiber, unlit strands that carry light. Each variant is a lit strand.
+   PICTURE: a bundle of seven fibers; the chosen one glows, and the whole page re-lights in its colors.
+   COLOUR and TYPE: the page wears Darkfiber's own CSS tokens; IBM Plex Sans + JetBrains Mono.
+   LAYOUT: hero with the fiber bundle, variant strip, live editor panes, gallery, install, credits. */
+:root{color-scheme:dark}
+:root[data-darkfiber-mode=light]{color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-darkfiber-mode=dark]){color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--df-bg);color:var(--df-fg);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:var(--df-accent-light)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1280px;margin:0 auto}
+.rule{border-top:1px solid var(--df-border)}
+h1{font-size:clamp(44px,7vw,72px);line-height:1;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:600;text-wrap:balance}
+h3{font-size:18px;margin:24px 0 8px}
+p{max-width:68ch}
+.muted{color:var(--df-muted)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--df-border)}
+.btn.primary{background:var(--df-accent);color:var(--df-on-accent);border-color:transparent}
+.btn:not(.primary){color:var(--df-fg)}
+.fiber{position:relative;aspect-ratio:12/7;width:100%}
+.fiber svg{position:absolute;inset:0;width:100%;height:100%}
+.strand{cursor:pointer}
+.strand path.core{transition:stroke-width .25s,opacity .25s}
+.pulse{animation:run 3.2s linear infinite}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-900}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:inherit;font-size:15px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%}
+.chip[aria-pressed=true]{border-color:var(--df-accent-light);box-shadow:0 0 0 1px var(--df-accent-light) inset}
+.seg{margin-left:auto;display:inline-flex;border:1px solid var(--df-border);border-radius:22px;overflow:hidden}
+.seg button{min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--df-fg);font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--df-surface-alt)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--df-pop);outline-offset:2px}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:980px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{border-radius:10px;overflow:hidden;border:1px solid var(--df-border)}
+.tabs{display:flex;justify-content:space-between;padding:7px 12px;font:12px "JetBrains Mono",monospace}
+.pane pre{margin:0;padding:8px 0;font-size:13px;line-height:1.6;overflow-x:auto}
+.ln{display:flex;white-space:pre;padding-right:16px;min-width:max-content}
+.no{display:inline-block;width:4.2ch;text-align:right;padding-right:1.6ch;flex:none}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:18px}
+.sw button{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0;background:none;color:var(--df-fg);font:12px "JetBrains Mono",monospace;cursor:pointer;text-align:left}
+.sw b{height:34px;border-radius:6px;border:1px solid var(--df-border)}
+.sw span{color:var(--df-muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--df-surface);border:1px solid var(--df-border);border-radius:12px;padding:14px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.card img{width:100%;height:auto;display:block;border-radius:8px}
+.card h3{margin:10px 0 2px;display:flex;align-items:center;gap:10px}
+.card p{margin:0;color:var(--df-muted);font-size:15px}
+.code{position:relative;background:var(--df-bg-dark);border:1px solid var(--df-border);border-radius:10px;margin:10px 0 18px}
+.code pre{margin:0;padding:14px 16px;font-size:14px;overflow-x:auto;color:var(--df-fg)}
+.code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:13px inherit;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--df-border);vertical-align:top}
+th{color:var(--df-muted);font-weight:600}
+footer{color:var(--df-muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div>
+    <h1>Darkfiber</h1>
+    <p class="lede">A Neovim colorscheme in seven hues, each with a dark and a light mode. It is built openly on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>: same gray ground, with Nord's pale-blue frost swapped for the hue you pick.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install</a>
+      <a class="btn" href="https://github.com/Itszuvalex/darkfiber">GitHub</a>
+      <a class="btn" href="#credits">Credits</a>
+    </div>
+  </div>
+  <div class="fiber" aria-label="Seven fiber strands, one per variant; select one to preview it"><svg id="fiber" viewBox="0 0 600 350" role="img"></svg></div>
+</header>
+
+<section class="band rule" id="preview">
+  <h2 id="vtitle">Darkfiber</h2>
+  <p class="muted" id="vabout"></p>
+  <div class="picker" id="picker" role="group" aria-label="Variant"></div>
+  <div class="panes" id="panes"></div>
+  <div class="sw" id="sw" aria-label="Palette swatches; select one to copy its hex"></div>
+</section>
+
+<section class="band rule" id="gallery-band">
+  <h2>Every variant</h2>
+  <p class="muted">Dark and light side by side, rendered from the highlights Neovim resolved for each scheme.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="band rule" id="install">
+  <h2>Install</h2>
+  <div class="cols">
+    <div>
+      <h3>Neovim (lazy.nvim)</h3>
+      <div class="code"><pre id="c1">{
+  'Itszuvalex/darkfiber',
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require('darkfiber').setup({})
+    vim.cmd.colorscheme('darkfiber')
+  end,
+}</pre><button type="button" data-copy="c1">Copy</button></div>
+      <p>Pick a variant with <code>:colorscheme darkfiber-orange</code> (or red, yellow, green, blue, purple). Every scheme follows <code>'background'</code>: <code>:set background=light</code> switches to its light mode. For lualine, use <code>theme = 'darkfiber'</code>.</p>
+      <p><code>setup()</code> takes nordic.nvim's options, including <code>on_palette</code>, <code>after_palette</code> and <code>on_highlight</code>, so an existing nordic config mostly carries over.</p>
+    </div>
+    <div>
+      <h3>Everything else</h3>
+      <table>
+        <tr><th>Target</th><th>File</th></tr>
+        <tr><td>Ghostty</td><td><code>extras/ghostty/darkfiber[-hue][-light]</code></td></tr>
+        <tr><td>kitty</td><td><code>extras/kitty/*.conf</code></td></tr>
+        <tr><td>Alacritty</td><td><code>extras/alacritty/*.toml</code></td></tr>
+        <tr><td>Windows Terminal</td><td><code>extras/windows-terminal/darkfiber.json</code></td></tr>
+        <tr><td>Web and GTK-style apps</td><td><code>extras/css/darkfiber-all.css</code>, one <code>--df-*</code> property per role</td></tr>
+        <tr><td>Anything</td><td><code>extras/json/darkfiber.json</code>: raw palette, roles and ANSI colors</td></tr>
+      </table>
+      <div class="code"><pre id="c2">&lt;link rel="stylesheet" href="darkfiber-all.css"&gt;
+&lt;html data-darkfiber="orange"&gt;  &lt;!-- light follows the OS --&gt;
+body { background: var(--df-bg); color: var(--df-fg); }</pre><button type="button" data-copy="c2">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="credits">
+  <h2>Built on Nord and nordic.nvim</h2>
+  <div class="cols">
+    <div>
+      <p><a href="https://www.nordtheme.com">Nord</a> by Sven Greb (Arctic Ice Studio, MIT) is the base: the Polar Night grays, the Snow Storm whites, the pale-blue Frost and the Aurora accents. Plain Darkfiber keeps Nord's Frost unchanged.</p>
+      <p><a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a> by Alexander van Zyl (MIT) is the Neovim layer Darkfiber grew out of. Its extended palette, its option names, and its native, Tree-sitter and plugin highlight groups are adapted here with credit in every file.</p>
+    </div>
+    <div>
+      <p>What Darkfiber adds:</p>
+      <ul>
+        <li>Six hero hues, built in OKLCH so each copies the shape of Nord's Frost: deep, mid, light and a neighboring hue.</li>
+        <li>A light mode for every variant, on Nord's Snow Storm.</li>
+        <li>A warm/cool rule: hot variants get cool keywords (teal, frost blue, periwinkle), and any syntax role that would clash with the hero moves out of the way.</li>
+        <li>Terminal, CSS and JSON exports generated from the same source.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer class="band rule">MIT licensed. Nord and nordic.nvim notices are kept in <a href="https://github.com/Itszuvalex/darkfiber/blob/main/LICENSE">LICENSE</a>.</footer>
+
+<script>
+{
+const D = /*DATA*/;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byKey = Object.fromEntries(D.variants.map(v => [v.key, v]));
+const root = document.documentElement;
+let cur = 'frost';
+let mode = '';
+const sty = g => g ? (g.fg ? `color:${g.fg};` : '') + (g.bg ? `background:${g.bg};` : '') + (g.italic ? 'font-style:italic;' : '') + (g.bold ? 'font-weight:700;' : '') : '';
+
+function pane(v, m) {
+  const M = byKey[v].modes[m], H = M.hl;
+  const rows = D.lines.map((toks, i) => {
+    const c = i === D.cursor;
+    const body = toks.map(([r, t]) => {
+      let g = r ? H[D.role[r]] : null;
+      if (t === 'DEFAULT') g = Object.assign({}, g, H.Search);
+      return g ? `<span style="${sty(g)}">${esc(t)}</span>` : esc(t);
+    }).join('');
+    return `<div class="ln" style="${c ? 'background:' + H.CursorLine.bg : ''}"><span class="no" style="${sty(c ? H.CursorLineNr : H.LineNr)}">${i + 1}</span><span>${body || ' '}</span></div>`;
+  }).join('');
+  return `<div class="pane" style="background:${H.Normal.bg};color:${H.Normal.fg}">
+    <div class="tabs" style="background:${H.NormalFloat.bg};color:${H.LineNr.fg}"><span>palette.rs</span><span>${esc(M.id)}</span></div>
+    <pre>${rows}</pre></div>`;
+}
+
+const SW = [['accent_deep','deep'],['accent','mid'],['accent_light','light'],['accent_alt','neighbor'],['keyword','keyword'],['pop','pop'],
+            ['red','red'],['orange','orange'],['yellow','yellow'],['green','green'],['magenta','magenta'],['bg','bg'],['surface','surface'],['fg','fg']];
+
+function fiber() {
+  const s = document.getElementById('fiber');
+  const n = D.variants.length;
+  s.innerHTML = `<defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>` +
+    D.variants.map((v, i) => {
+      const y0 = 40 + i * 45, y1 = 160 + i * 5;
+      const col = v.modes.dark.roles.accent_light;
+      const d = `M -10 ${y0} C 180 ${y0}, 260 ${y1}, 330 ${y1} S 520 ${y0 * 0.6 + 70}, 610 ${y0 * 0.6 + 70}`;
+      const on = v.key === cur;
+      return `<g class="strand" data-v="${v.key}" tabindex="0" role="button" aria-label="${esc(v.title)}">
+        <path d="${d}" fill="none" stroke="transparent" stroke-width="22"/>
+        <path class="core" d="${d}" fill="none" stroke="${col}" stroke-width="${on ? 5 : 2.5}" opacity="${on ? 1 : .35}" stroke-linecap="round"/>
+        ${on ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="10" opacity=".55" filter="url(#glow)"/>
+        <path class="pulse" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 860" opacity=".8"/>` : ''}
+      </g>`;
+    }).join('');
+}
+
+function render() {
+  const v = byKey[cur];
+  root.dataset.darkfiber = cur;
+  document.getElementById('vtitle').textContent = v.title;
+  document.getElementById('vabout').textContent = `${v.about} Load it with :colorscheme ${v.modes.dark.id}.`;
+  document.getElementById('picker').innerHTML = D.variants.map(x =>
+    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.modes.dark.roles.accent_light}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
+    `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
+      `<button type="button" data-mode="${m}" aria-pressed="${m === mode}">${m || 'Auto'}</button>`).join('')}</span>`;
+  document.getElementById('panes').innerHTML = pane(cur, 'dark') + pane(cur, 'light');
+  const dark = v.modes.dark.roles, light = v.modes.light.roles;
+  document.getElementById('sw').innerHTML = SW.map(([k, label]) =>
+    `<button type="button" data-hex="${dark[k]}" title="Copy ${dark[k]}"><b style="background:linear-gradient(90deg,${dark[k]} 60%,${light[k]} 60%)"></b>${label}<span>${dark[k]} / ${light[k]}</span></button>`).join('');
+  fiber();
+}
+
+document.getElementById('gallery').innerHTML = D.variants.map(v =>
+  `<button class="card" type="button" data-v="${v.key}"><img src="img/${v.modes.dark.id}.svg" alt="${esc(v.title)}: the same Rust snippet in dark and light" loading="lazy" width="1140" height="514">
+   <h3><img src="img/${v.modes.dark.id}-swatch.svg" alt="" style="width:auto;height:18px;border-radius:0">${esc(v.title)}</h3><p>${esc(v.about)}</p></button>`).join('');
+
+const pick = k => { if (byKey[k]) { cur = k; history.replaceState(null, '', k === 'frost' ? '#' : '#' + k); render(); } };
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-v],[data-mode],[data-hex],[data-copy]');
+  if (!t) return;
+  if (t.dataset.v) { pick(t.dataset.v); if (t.classList.contains('card')) document.getElementById('preview').scrollIntoView({behavior: 'smooth'}); }
+  else if (t.dataset.mode !== undefined) { mode = t.dataset.mode; if (mode) root.dataset.darkfiberMode = mode; else delete root.dataset.darkfiberMode; render(); }
+  else {
+    const text = t.dataset.hex || document.getElementById(t.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); flash(t, 'Copied'); } catch { flash(t, 'Copy failed'); }
+  }
+});
+document.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.strand'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.v); } });
+function flash(el, msg) { const span = el.querySelector('span') || el; const old = span.textContent; span.textContent = msg; setTimeout(() => span.textContent = old, 1200); }
+const fromHash = () => pick(byKey[location.hash.slice(1)] ? location.hash.slice(1) : 'frost');
+addEventListener('hashchange', fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
