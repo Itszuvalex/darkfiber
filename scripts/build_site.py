@@ -12,38 +12,21 @@ HL = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'bu
 DATA = json.load(open(os.path.join(ROOT, 'extras', 'json', 'darkfiber.json')))
 VARIANTS = list(DATA['variants'])
 
-SNIPPET = r'''«c|// Look up a color, falling back to the theme default.»
-«k|use» «mod|std»«o|::»«mod|collections»«o|::»«t|HashMap»«d|;»
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from snippets import SNIPPETS  # noqa: E402
 
-«k|const» «cn|DEFAULT»«d|:» «t|u32» «o|=» «n|0x1E222A»«d|;»
-
-«a|#[derive(Debug, Clone)]»
-«k|pub» «k|struct» «t|Palette» «d|{»
-    «p|name»«d|:» «t|String»«d|,»
-    «p|colors»«d|:» «t|HashMap»«d|<»«o|&»«sp|'static» «t|str»«d|,» «t|u32»«d|>,»
-«d|}»
-
-«k|impl» «t|Palette» «d|{»
-    «k|pub» «k|fn» «f|get»«d|(»«o|&»«sb|self»«d|,» «pa|key»«d|:» «o|&»«t|str»«d|)» «o|->» «t|u32» «d|{»
-        «k|match» «sb|self»«d|.»«p|colors»«d|.»«f|get»«d|(»«pa|key»«d|)» «d|{»
-            «t|Some»«d|(»«o|&»c«d|)» «o|=>» c«d|,»
-            «t|None» «o|=>» «d|{»
-                «m|println!»«d|(»«s|"{}: no »«sp|{key}»«s|"»«d|,» «sb|self»«d|.»«p|name»«d|);»
-                «cn|DEFAULT»
-            «d|}»
-        «d|}»
-    «d|}»
-«d|}»'''
 ROLE = {'c': 'Comment', 'k': 'Keyword', 'f': 'Function', 't': 'Type', 'n': 'Number', 'cn': 'Constant',
         's': 'String', 'm': 'Macro', 'a': '@attribute', 'mod': '@module', 'p': '@property',
         'pa': '@parameter', 'sb': '@variable.builtin', 'd': 'Delimiter', 'o': 'Operator', 'sp': 'Special'}
-CURSOR = 13
 TOK = re.compile(r'«(\w+)\|(.*?)»')
 
 
-def tokens():
-    lines = []
-    for ln in SNIPPET.split('\n'):
+def tokens(text):
+    """-> (lines of [role, text] pairs, index of the cursor line)."""
+    lines, cursor = [], 0
+    for n, ln in enumerate(text.split('\n')):
+        if ln.startswith('«cur|»'):
+            cursor, ln = n, ln[len('«cur|»'):]
         out, i = [], 0
         for m in TOK.finditer(ln):
             if m.start() > i:
@@ -53,11 +36,14 @@ def tokens():
         if i < len(ln):
             out.append(['', ln[i:]])
         lines.append(out)
-    return lines
+    return lines, cursor
 
 
-LINES = tokens()
-KEEP = sorted(set(ROLE.values()) | {'Normal', 'LineNr', 'CursorLineNr', 'CursorLine', 'Search', 'StatusLine', 'NormalFloat'})
+SNIPS = {k: dict(v, **dict(zip(('lines', 'cursor'), tokens(v['text'])))) for k, v in SNIPPETS.items()}
+for v in SNIPS.values():
+    del v['text']
+LINES, CURSOR = SNIPS['rust']['lines'], SNIPS['rust']['cursor']  # README images use Rust
+KEEP = sorted(set(ROLE.values()) | {'Normal', 'LineNr', 'CursorLineNr', 'CursorLine', 'Search', 'StatusLine', 'NormalFloat', 'EndOfBuffer', 'NonText'})
 
 
 def slim(v, m):
@@ -121,7 +107,7 @@ for v in VARIANTS:
 os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
 shutil.copy(os.path.join(ROOT, 'extras', 'css', 'darkfiber-all.css'), os.path.join(ROOT, 'docs', 'darkfiber.css'))
 site = {
-    'lines': LINES, 'role': ROLE, 'cursor': CURSOR,
+    'snippets': SNIPS, 'role': ROLE, 'rows': max(len(v['lines']) for v in SNIPS.values()),
     'variants': [{'key': v, 'title': DATA['variants'][v]['title'], 'about': DATA['variants'][v]['description'],
                   'modes': {m: {'id': DATA['variants'][v]['modes'][m]['id'], 'hl': slim(v, m),
                                 'roles': DATA['variants'][v]['modes'][m]['roles']} for m in ('dark', 'light')}}

@@ -53,7 +53,10 @@ p{max-width:68ch}
 .seg button{min-height:42px;padding:0 14px;border:0;background:transparent;color:var(--df-fg);font:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--df-surface-alt)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--df-pop);outline-offset:2px}
-.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.langs{display:flex;gap:4px;overflow-x:auto;margin-top:18px;border-bottom:1px solid var(--df-border)}
+.langs button{flex:none;min-height:40px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--df-muted);font:14px "JetBrains Mono",monospace;cursor:pointer}
+.langs button[aria-pressed=true]{color:var(--df-fg);border-bottom-color:var(--df-accent-light)}
 @media(max-width:980px){.panes{grid-template-columns:minmax(0,1fr)}}
 .pane{border-radius:10px;overflow:hidden;border:1px solid var(--df-border)}
 .tabs{display:flex;justify-content:space-between;padding:7px 12px;font:12px "JetBrains Mono",monospace}
@@ -98,6 +101,7 @@ footer{color:var(--df-muted);font-size:14px}
   <div class="vhead"><h2 id="vtitle">Darkfiber</h2><code class="load" id="vload">:colorscheme darkfiber</code></div>
   <p class="muted vabout" id="vabout"></p>
   <div class="picker" id="picker" role="group" aria-label="Variant"></div>
+  <div class="langs" id="langs" role="group" aria-label="Snippet language"></div>
   <div class="panes" id="panes"></div>
   <div class="sw" id="sw" aria-label="Palette swatches; select one to copy its hex"></div>
 </section>
@@ -171,21 +175,27 @@ const byKey = Object.fromEntries(D.variants.map(v => [v.key, v]));
 const root = document.documentElement;
 let cur = 'frost';
 let mode = '';
+let lang = 'rust';
+try { const l = localStorage.getItem('darkfiber-lang'); if (D.snippets[l]) lang = l; } catch {}
 const sty = g => g ? (g.fg ? `color:${g.fg};` : '') + (g.bg ? `background:${g.bg};` : '') + (g.italic ? 'font-style:italic;' : '') + (g.bold ? 'font-weight:700;' : '') : '';
 
 function pane(v, m) {
   const M = byKey[v].modes[m], H = M.hl;
-  const rows = D.lines.map((toks, i) => {
-    const c = i === D.cursor;
+  const S = D.snippets[lang];
+  const pad = Array.from({length: D.rows - S.lines.length}, () => null);
+  const eob = H.EndOfBuffer && H.EndOfBuffer.fg ? H.EndOfBuffer : H.LineNr;
+  const rows = S.lines.concat(pad).map((toks, i) => {
+    if (!toks) return `<div class="ln"><span class="no"></span><span style="${sty(eob)}">~</span></div>`;
+    const c = i === S.cursor;
     const body = toks.map(([r, t]) => {
       let g = r ? H[D.role[r]] : null;
-      if (t === 'DEFAULT') g = Object.assign({}, g, H.Search);
+      if (t === S.search) g = Object.assign({}, g, H.Search);
       return g ? `<span style="${sty(g)}">${esc(t)}</span>` : esc(t);
     }).join('');
     return `<div class="ln" style="${c ? 'background:' + H.CursorLine.bg : ''}"><span class="no" style="${sty(c ? H.CursorLineNr : H.LineNr)}">${i + 1}</span><span>${body || ' '}</span></div>`;
   }).join('');
   return `<div class="pane" style="background:${H.Normal.bg};color:${H.Normal.fg}">
-    <div class="tabs" style="background:${H.NormalFloat.bg};color:${H.LineNr.fg}"><span>palette.rs</span><span>${esc(M.id)}</span></div>
+    <div class="tabs" style="background:${H.NormalFloat.bg};color:${H.LineNr.fg}"><span>${esc(S.file)}</span><span>${esc(M.id)}</span></div>
     <pre>${rows}</pre></div>`;
 }
 
@@ -220,6 +230,8 @@ function render() {
     `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.modes.dark.roles.accent_light}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
     `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
       `<button type="button" data-mode="${m}" aria-pressed="${m === mode}">${m || 'Auto'}</button>`).join('')}</span>`;
+  document.getElementById('langs').innerHTML = Object.entries(D.snippets).map(([k, s]) =>
+    `<button type="button" data-lang="${k}" aria-pressed="${k === lang}">${esc(s.label)}</button>`).join('');
   document.getElementById('panes').innerHTML = pane(cur, 'dark') + pane(cur, 'light');
   const dark = v.modes.dark.roles, light = v.modes.light.roles;
   document.getElementById('sw').innerHTML = SW.map(([k, label]) =>
@@ -233,9 +245,10 @@ document.getElementById('gallery').innerHTML = D.variants.map(v =>
 
 const pick = k => { if (byKey[k]) { cur = k; history.replaceState(null, '', k === 'frost' ? '#' : '#' + k); render(); } };
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-v],[data-mode],[data-hex],[data-copy]');
+  const t = e.target.closest('[data-v],[data-mode],[data-hex],[data-copy],[data-lang]');
   if (!t) return;
-  if (t.dataset.v) { pick(t.dataset.v); if (t.classList.contains('card')) document.getElementById('preview').scrollIntoView({behavior: 'smooth'}); }
+  if (t.dataset.lang) { lang = t.dataset.lang; try { localStorage.setItem('darkfiber-lang', lang); } catch {} render(); }
+  else if (t.dataset.v) { pick(t.dataset.v); if (t.classList.contains('card')) document.getElementById('preview').scrollIntoView({behavior: 'smooth'}); }
   else if (t.dataset.mode !== undefined) { mode = t.dataset.mode; if (mode) root.dataset.darkfiberMode = mode; else delete root.dataset.darkfiberMode; render(); }
   else {
     const text = t.dataset.hex || document.getElementById(t.dataset.copy).textContent;
