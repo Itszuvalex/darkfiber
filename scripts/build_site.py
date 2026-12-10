@@ -17,7 +17,8 @@ from snippets import SNIPPETS  # noqa: E402
 
 ROLE = {'c': 'Comment', 'k': 'Keyword', 'f': 'Function', 't': 'Type', 'n': 'Number', 'cn': 'Constant',
         's': 'String', 'm': 'Macro', 'a': '@attribute', 'mod': '@module', 'p': '@property',
-        'pa': '@parameter', 'sb': '@variable.builtin', 'd': 'Delimiter', 'o': 'Operator', 'sp': 'Special'}
+        'pa': '@parameter', 'sb': '@variable.builtin', 'd': 'Delimiter', 'o': 'Operator', 'sp': 'Special',
+        'tg': '@tag', 'ta': '@tag.attribute'}
 TOK = re.compile(r'«(\w+)\|(.*?)»')
 
 
