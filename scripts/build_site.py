@@ -116,6 +116,14 @@ site = {
 }
 tpl = open(os.path.join(ROOT, 'scripts', 'site.tpl.html'), encoding='utf-8').read()
 page = tpl.replace('/*DATA*/', json.dumps(site, ensure_ascii=False, separators=(',', ':')))
+# The CSS install snippet links a jsDelivr copy pinned to the last commit that
+# changed the file, with an integrity hash of the file as committed there.
+import subprocess
+_css = 'extras/css/darkfiber-all.css'
+_rev = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%H', '--', _css], capture_output=True, text=True, check=True).stdout.strip()
+_blob = subprocess.run(['git', '-C', ROOT, 'show', f'{_rev}:{_css}'], capture_output=True, check=True).stdout
+page = (page.replace('/*CSS_URL*/', f'https://cdn.jsdelivr.net/gh/Itszuvalex/darkfiber@{_rev}/{_css}')
+            .replace('/*CSS_SRI*/', 'sha384-' + base64.b64encode(hashlib.sha384(_blob).digest()).decode()))
 # Lock the page down: the one inline script by hash, nothing loaded from other
 # origins but Google Fonts. Inline styles stay allowed because the previews color spans with them.
 scripts = re.findall(r'<script>(.*?)</script>', page, re.S)

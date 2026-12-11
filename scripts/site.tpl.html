@@ -189,9 +189,13 @@ footer{color:var(--df-muted);font-size:14px}
     <tr><td>Web and GTK-style apps</td><td><code>extras/css/darkfiber-all.css</code>, one <code>--df-*</code> property per role</td></tr>
     <tr><td>Anything</td><td><code>extras/json/darkfiber.json</code>: raw palette, roles and ANSI colors</td></tr>
   </table>
-  <div class="code"><pre id="c2"><span class="x-d">&lt;</span><span class="x-tg">link</span> <span class="x-ta">rel</span><span class="x-o">=</span><span class="x-s">"stylesheet"</span> <span class="x-ta">href</span><span class="x-o">=</span><span class="x-s">"darkfiber-all.css"</span><span class="x-d">&gt;</span>
-<span class="x-d">&lt;</span><span class="x-tg">html</span> <span class="x-ta">data-darkfiber</span><span class="x-o">=</span><span class="x-s" id="c2v">"orange"</span><span class="x-d">&gt;</span>  <span class="x-c">&lt;!-- light follows the OS --&gt;</span>
-<span class="x-tg">body</span> { <span class="x-p">background</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-bg</span>)<span class="x-d">;</span> <span class="x-p">color</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-fg</span>)<span class="x-d">;</span> }</pre><button type="button" data-copy="c2">Copy</button></div>
+  <h3>CSS for your own pages</h3>
+  <p>Copy <code>extras/css/darkfiber-all.css</code> into your site and link it, or link the pinned copy below from jsDelivr. The <code>integrity</code> hash makes the browser refuse the file if it ever changes. Set the hue on <code>&lt;html&gt;</code>; light mode follows the OS unless you add <code>data-darkfiber-mode="dark"</code> or <code>"light"</code>.</p>
+  <div class="code"><pre id="c2"><span class="x-d">&lt;</span><span class="x-tg">html</span> <span class="x-ta">data-darkfiber</span><span class="x-o">=</span><span class="x-s" id="c2v">"orange"</span><span class="x-d">&gt;</span>
+<span class="x-d">&lt;</span><span class="x-tg">link</span> <span class="x-ta">rel</span><span class="x-o">=</span><span class="x-s">"stylesheet"</span> <span class="x-ta">crossorigin</span><span class="x-o">=</span><span class="x-s">"anonymous"</span>
+  <span class="x-ta">href</span><span class="x-o">=</span><span class="x-s">"/*CSS_URL*/"</span>
+  <span class="x-ta">integrity</span><span class="x-o">=</span><span class="x-s">"/*CSS_SRI*/"</span><span class="x-d">&gt;</span>
+<span class="x-d">&lt;</span><span class="x-tg">style</span><span class="x-d">&gt;</span><span class="x-tg">body</span> { <span class="x-p">background</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-bg</span>)<span class="x-d">;</span> <span class="x-p">color</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-fg</span>)<span class="x-d">;</span> }<span class="x-d">&lt;/</span><span class="x-tg">style</span><span class="x-d">&gt;</span></pre><button type="button" data-copy="c2">Copy</button></div>
 </section>
 
 <section class="band rule" id="credits">

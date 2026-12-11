@@ -123,10 +123,16 @@ keep their meaning; the hero shows in the cursor and selection.
 The CSS exposes one custom property per role (`--df-bg`, `--df-fg`,
 `--df-accent`, `--df-keyword`, `--df-error`, ...):
 
+Copy `extras/css/darkfiber-all.css` into your site, then:
+
 ```html
-<link rel="stylesheet" href="darkfiber-all.css">
 <html data-darkfiber="orange"> <!-- light mode follows the OS; force with data-darkfiber-mode="light" -->
+<link rel="stylesheet" href="darkfiber-all.css">
+<style>body { background: var(--df-bg); color: var(--df-fg); }</style>
 ```
+
+The [site's install section](https://itszuvalex.github.io/darkfiber/#install) also has a
+jsDelivr link pinned to a commit, with an integrity hash, if you'd rather not copy the file.
 
 ## Development
 
