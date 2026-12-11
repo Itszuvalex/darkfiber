@@ -9,6 +9,16 @@
     "type": "git",
     "url": "https://github.com/Itszuvalex/darkfiber"
   },
+  "homepage": "https://itszuvalex.github.io/darkfiber/",
+  "bugs": {
+    "url": "https://github.com/Itszuvalex/darkfiber/issues"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E222A",
+    "theme": "dark"
+  },
+  "pricing": "Free",
   "engines": {
     "vscode": "^1.70.0"
   },

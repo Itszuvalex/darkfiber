@@ -1,5 +1,39 @@
-# Darkfiber for VS Code
+# Darkfiber
 
-Generated from the Neovim colorscheme by `scripts/build_extras.py`. See https://github.com/Itszuvalex/darkfiber.
+Seven hues on a Nord gray ground, each with a dark and a light mode. The same
+colors as the [Darkfiber Neovim colorscheme](https://itszuvalex.github.io/darkfiber/), built from its highlights.
 
-Install locally: `npx @vscode/vsce package` here, then *Extensions: Install from VSIX*.
+![Darkfiber in VS Code](https://itszuvalex.github.io/darkfiber/img/extras/vscode.png)
+
+## Themes
+
+- Darkfiber
+- Darkfiber Light
+- Darkfiber Red
+- Darkfiber Red Light
+- Darkfiber Orange
+- Darkfiber Orange Light
+- Darkfiber Yellow
+- Darkfiber Yellow Light
+- Darkfiber Green
+- Darkfiber Green Light
+- Darkfiber Blue
+- Darkfiber Blue Light
+- Darkfiber Purple
+- Darkfiber Purple Light
+
+Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
+
+Plain Darkfiber keeps Nord's frost blue. The others change the hero hue that
+marks keywords, the cursor and the selection, and keep every other color.
+
+## Elsewhere
+
+Darkfiber also comes for Neovim, Zed, Claude, Ghostty, kitty, Alacritty, Windows
+Terminal, bat, fzf, zsh, starship, zellij, btop, Hyprland and CSS. See the
+[site](https://itszuvalex.github.io/darkfiber/) and the [repository](https://github.com/Itszuvalex/darkfiber).
+
+## License
+
+MIT. Built on [Nord](https://www.nordtheme.com/) by Arctic Ice Studio and
+[nordic.nvim](https://github.com/AlexvZyl/nordic.nvim) by Alexander van Zyl, both MIT.
