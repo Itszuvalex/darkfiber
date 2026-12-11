@@ -1,0 +1,14 @@
+{
+  "name": "darkfiber",
+  "owner": {
+    "name": "Itszuvalex"
+  },
+  "description": "Darkfiber colorscheme extras for Claude.",
+  "plugins": [
+    {
+      "name": "darkfiber",
+      "source": "./extras/claude",
+      "description": "Darkfiber's colors for the Claude desktop and mobile apps: 7 variants, light and dark."
+    }
+  ]
+}

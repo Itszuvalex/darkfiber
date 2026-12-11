@@ -104,6 +104,7 @@ Generated files live in [`extras/`](extras):
 | CSS | `extras/css/darkfiber[-hue].css`, or `darkfiber-all.css` for every variant |
 | JSON | `extras/json/darkfiber.json`: raw palette, semantic roles and ANSI colors |
 | Zed | `extras/zed/`: an extension with all 14 themes (copy `themes/darkfiber.json` to `~/.config/zed/themes/`) |
+| Claude (desktop and mobile apps) | `extras/claude/`: a mod with all 7 variants, light and dark. Install with `/plugin install darkfiber --marketplace Itszuvalex/darkfiber`, switch with `/darkfiber <variant>` |
 | VS Code | `extras/vscode/`: an extension with all 14 themes (`npx @vscode/vsce package` there, then install the `.vsix`) |
 | bat / delta | `extras/bat/*.tmTheme` (`bat cache --build` after copying into `$(bat --config-dir)/themes`) |
 | zsh | `extras/zsh/*.zsh`: zsh-syntax-highlighting and autosuggestion styles, plus fzf colors |

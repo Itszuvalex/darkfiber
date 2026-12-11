@@ -1,0 +1,9 @@
+{
+  "name": "darkfiber",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Darkfiber's colors for the Claude desktop and mobile apps, all 7 variants, light and dark; /darkfiber switches.",
+  "author": { "name": "Itszuvalex" },
+  "homepage": "https://itszuvalex.github.io/darkfiber/",
+  "repository": "https://github.com/Itszuvalex/darkfiber"
+}
