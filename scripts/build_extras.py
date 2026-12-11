@@ -633,7 +633,7 @@ def main():
     write('extras/zed/themes/darkfiber.json', json.dumps({
         '$schema': 'https://zed.dev/schema/themes/v0.2.0.json',
         'name': 'Darkfiber', 'author': 'Itszuvalex', 'themes': zed}, indent=2) + '\n')
-    write('extras/zed/extension.toml', '''id = "darkfiber"
+    write('extras/zed/extension.toml', '''id = "darkfiber-theme"
 name = "Darkfiber"
 version = "0.1.0"
 schema_version = 1
