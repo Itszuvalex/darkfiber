@@ -34,6 +34,8 @@ export function look(id: VariantId) {
   return makeColors({
     label: v.title,
     id: `darkfiber-${id}`,
+    // Code blocks use the app's highlighter, picked by name; Nord's is Darkfiber's base.
+    codeTheme: { dark: 'nord' },
     dark: {
       roles: roles(dark),
       git: git(dark),
