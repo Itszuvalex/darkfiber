@@ -79,6 +79,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--df-pop);outline-off
 .code pre{margin:0;padding:14px 76px 14px 16px;font-size:14px;overflow-x:auto;color:var(--df-fg)}
 .code .x-c{color:var(--sx-c,inherit);font-style:var(--sx-c-i,normal)}.code .x-k{color:var(--sx-k,inherit);font-style:var(--sx-k-i,normal)}.code .x-f{color:var(--sx-f,inherit);font-style:var(--sx-f-i,normal)}.code .x-t{color:var(--sx-t,inherit);font-style:var(--sx-t-i,normal)}.code .x-n{color:var(--sx-n,inherit);font-style:var(--sx-n-i,normal)}.code .x-cn{color:var(--sx-cn,inherit);font-style:var(--sx-cn-i,normal)}.code .x-s{color:var(--sx-s,inherit);font-style:var(--sx-s-i,normal)}.code .x-m{color:var(--sx-m,inherit);font-style:var(--sx-m-i,normal)}.code .x-a{color:var(--sx-a,inherit);font-style:var(--sx-a-i,normal)}.code .x-mod{color:var(--sx-mod,inherit);font-style:var(--sx-mod-i,normal)}.code .x-p{color:var(--sx-p,inherit);font-style:var(--sx-p-i,normal)}.code .x-pa{color:var(--sx-pa,inherit);font-style:var(--sx-pa-i,normal)}.code .x-sb{color:var(--sx-sb,inherit);font-style:var(--sx-sb-i,normal)}.code .x-d{color:var(--sx-d,inherit);font-style:var(--sx-d-i,normal)}.code .x-o{color:var(--sx-o,inherit);font-style:var(--sx-o-i,normal)}.code .x-sp{color:var(--sx-sp,inherit);font-style:var(--sx-sp-i,normal)}.code .x-tg{color:var(--sx-tg,inherit);font-style:var(--sx-tg-i,normal)}.code .x-ta{color:var(--sx-ta,inherit);font-style:var(--sx-ta-i,normal)}
 .code button{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:13px inherit;cursor:pointer}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:18px}
+.shots figure{margin:0;background:var(--df-surface);border:1px solid var(--df-border);border-radius:12px;padding:12px}
+.shots figure.wide{grid-column:1/-1}
+.shots img{width:100%;height:auto;display:block;border-radius:8px}
+.shots figcaption{margin:10px 2px 2px;color:var(--df-muted);font-size:15px}
+.shots figcaption b{color:var(--df-fg);font-weight:600}
+.apps h3{margin:18px 0 4px}.apps h3:first-child{margin-top:0}.apps p{margin:4px 0}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -122,6 +129,19 @@ footer{color:var(--df-muted);font-size:14px}
   <div class="gallery" id="gallery"></div>
 </section>
 
+<section class="band rule" id="extras-band">
+  <h2>Beyond Neovim</h2>
+  <p class="muted">The same palette in other editors and terminal tools, shown in the default frost theme. Every extra comes in all seven hues, dark and light.</p>
+  <div class="shots">
+    <figure class="wide"><img src="img/extras/vscode.png" alt="VS Code in Darkfiber frost" width="2142" height="1341" loading="lazy"><figcaption><b>VS Code</b>: <code>extras/vscode</code>, with the Explorer, tabs and status bar themed too</figcaption></figure>
+    <figure><img src="img/extras/zsh.png" alt="zsh + starship in Darkfiber frost" width="1200" height="300" loading="lazy"><figcaption><b>zsh + starship</b>: zsh-syntax-highlighting styles and a starship palette (Catppuccin presets work as they are)</figcaption></figure>
+    <figure><img src="img/extras/bat.png" alt="bat in Darkfiber frost" width="1200" height="640" loading="lazy"><figcaption><b>bat</b>: A tmTheme for bat, and anything else that reads TextMate themes</figcaption></figure>
+    <figure><img src="img/extras/fzf.png" alt="fzf in Darkfiber frost" width="1200" height="460" loading="lazy"><figcaption><b>fzf</b>: <code>FZF_DEFAULT_OPTS</code> colors, here with a bat preview</figcaption></figure>
+    <figure><img src="img/extras/btop.png" alt="btop in Darkfiber frost" width="1200" height="720" loading="lazy"><figcaption><b>btop</b>: A btop theme file</figcaption></figure>
+    <figure class="wide"><img src="img/extras/zellij.png" alt="zellij in Darkfiber frost" width="1560" height="720" loading="lazy"><figcaption><b>zellij</b>: A zellij theme, with bat and git in its panes</figcaption></figure>
+  </div>
+</section>
+
 <section class="band rule" id="install">
   <h2>Install</h2>
   <div class="cols">
@@ -139,22 +159,37 @@ footer{color:var(--df-muted);font-size:14px}
       <p>Pick a variant with <code>:colorscheme darkfiber-orange</code> (or red, yellow, green, blue, purple). Every scheme follows <code>'background'</code>: <code>:set background=light</code> switches to its light mode. For lualine, use <code>theme = 'darkfiber'</code>.</p>
       <p><code>setup()</code> takes nordic.nvim's options, including <code>on_palette</code>, <code>after_palette</code> and <code>on_highlight</code>, so an existing nordic config mostly carries over.</p>
     </div>
-    <div>
-      <h3>Everything else</h3>
-      <table>
-        <tr><th>Target</th><th>File</th></tr>
-        <tr><td>Ghostty</td><td><code>extras/ghostty/darkfiber[-hue][-light]</code></td></tr>
-        <tr><td>kitty</td><td><code>extras/kitty/*.conf</code></td></tr>
-        <tr><td>Alacritty</td><td><code>extras/alacritty/*.toml</code></td></tr>
-        <tr><td>Windows Terminal</td><td><code>extras/windows-terminal/darkfiber.json</code></td></tr>
-        <tr><td>Web and GTK-style apps</td><td><code>extras/css/darkfiber-all.css</code>, one <code>--df-*</code> property per role</td></tr>
-        <tr><td>Anything</td><td><code>extras/json/darkfiber.json</code>: raw palette, roles and ANSI colors</td></tr>
-      </table>
-      <div class="code"><pre id="c2"><span class="x-d">&lt;</span><span class="x-tg">link</span> <span class="x-ta">rel</span><span class="x-o">=</span><span class="x-s">"stylesheet"</span> <span class="x-ta">href</span><span class="x-o">=</span><span class="x-s">"darkfiber-all.css"</span><span class="x-d">&gt;</span>
-<span class="x-d">&lt;</span><span class="x-tg">html</span> <span class="x-ta">data-darkfiber</span><span class="x-o">=</span><span class="x-s" id="c2v">"orange"</span><span class="x-d">&gt;</span>  <span class="x-c">&lt;!-- light follows the OS --&gt;</span>
-<span class="x-tg">body</span> { <span class="x-p">background</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-bg</span>)<span class="x-d">;</span> <span class="x-p">color</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-fg</span>)<span class="x-d">;</span> }</pre><button type="button" data-copy="c2">Copy</button></div>
+    <div class="apps">
+      <h3>Zed</h3>
+      <p>Open Extensions (<code>ctrl-shift-x</code>), search for <b>Darkfiber</b> and install it, then pick a theme with <code>theme selector: toggle</code>. Until it shows up in Zed's extension list, run <code>zed: install dev extension</code> on <code>extras/zed</code> in a clone.</p>
+      <h3>VS Code</h3>
+      <p>Not on the Marketplace yet. Copy <code>extras/vscode</code> into your extensions folder (<code>~/.vscode/extensions/itszuvalex.darkfiber-0.1.0</code>), restart, and pick <b>Darkfiber</b> under <i>Preferences: Color Theme</i>.</p>
+      <h3>Claude</h3>
+      <p>Paints the Claude desktop and mobile apps. At a Claude Code prompt:</p>
+      <div class="code"><pre id="c3">/plugin install darkfiber --marketplace Itszuvalex/darkfiber</pre><button type="button" data-copy="c3">Copy</button></div>
+      <p>Switch hues with <code>/darkfiber green</code>; the app's own light or dark mode picks the half.</p>
     </div>
   </div>
+  <h3>Terminals and tools</h3>
+  <table>
+    <tr><th>Target</th><th>File</th></tr>
+    <tr><td>Ghostty</td><td><code>extras/ghostty/darkfiber[-hue][-light]</code></td></tr>
+    <tr><td>kitty</td><td><code>extras/kitty/*.conf</code></td></tr>
+    <tr><td>Alacritty</td><td><code>extras/alacritty/*.toml</code></td></tr>
+    <tr><td>Windows Terminal</td><td><code>extras/windows-terminal/darkfiber.json</code></td></tr>
+    <tr><td>zsh</td><td><code>extras/zsh/*.zsh</code>: source after zsh-syntax-highlighting</td></tr>
+    <tr><td>starship</td><td><code>extras/starship/*.toml</code>: add the palette and set <code>palette = "darkfiber"</code></td></tr>
+    <tr><td>bat</td><td><code>extras/bat/*.tmTheme</code>: copy to <code>$(bat --config-dir)/themes</code>, then <code>bat cache --build</code></td></tr>
+    <tr><td>fzf</td><td><code>extras/fzf/*.txt</code>: append to <code>FZF_DEFAULT_OPTS</code></td></tr>
+    <tr><td>zellij</td><td><code>extras/zellij/*.kdl</code>: copy to <code>~/.config/zellij/themes</code>, then <code>theme "darkfiber"</code></td></tr>
+    <tr><td>btop</td><td><code>extras/btop/*.theme</code>: copy to <code>~/.config/btop/themes</code></td></tr>
+    <tr><td>Hyprland / hyprlock</td><td><code>extras/hyprland/*.conf</code>: color variables to <code>source</code></td></tr>
+    <tr><td>Web and GTK-style apps</td><td><code>extras/css/darkfiber-all.css</code>, one <code>--df-*</code> property per role</td></tr>
+    <tr><td>Anything</td><td><code>extras/json/darkfiber.json</code>: raw palette, roles and ANSI colors</td></tr>
+  </table>
+  <div class="code"><pre id="c2"><span class="x-d">&lt;</span><span class="x-tg">link</span> <span class="x-ta">rel</span><span class="x-o">=</span><span class="x-s">"stylesheet"</span> <span class="x-ta">href</span><span class="x-o">=</span><span class="x-s">"darkfiber-all.css"</span><span class="x-d">&gt;</span>
+<span class="x-d">&lt;</span><span class="x-tg">html</span> <span class="x-ta">data-darkfiber</span><span class="x-o">=</span><span class="x-s" id="c2v">"orange"</span><span class="x-d">&gt;</span>  <span class="x-c">&lt;!-- light follows the OS --&gt;</span>
+<span class="x-tg">body</span> { <span class="x-p">background</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-bg</span>)<span class="x-d">;</span> <span class="x-p">color</span><span class="x-d">:</span> <span class="x-f">var</span>(<span class="x-cn">--df-fg</span>)<span class="x-d">;</span> }</pre><button type="button" data-copy="c2">Copy</button></div>
 </section>
 
 <section class="band rule" id="credits">
