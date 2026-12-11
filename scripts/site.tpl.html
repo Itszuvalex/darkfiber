@@ -46,7 +46,8 @@ p{max-width:68ch}
 .strand path.core{transition:stroke-width .25s,opacity .25s}
 .pulse{animation:run 3.2s linear infinite}
 @keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-900}}
-@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+@keyframes glow{from{opacity:.2}to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.pulse{stroke-dashoffset:-300;animation:glow 4s ease-in-out infinite alternate}}
 .picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--df-border);background:var(--df-surface);color:var(--df-fg);font:inherit;font-size:15px;cursor:pointer}
 .chip i{width:14px;height:14px;border-radius:50%}
