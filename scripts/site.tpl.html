@@ -259,7 +259,7 @@ function fiber() {
   s.innerHTML = `<defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>` +
     D.variants.map((v, i) => {
       const y0 = 40 + i * 270 / (n - 1), y1 = 160 + i * 5;
-      const col = v.hue;
+      const col = v.hue[pageMode()];
       const d = `M -10 ${y0} C 180 ${y0}, 260 ${y1}, 330 ${y1} S 520 ${y0 * 0.6 + 70}, 610 ${y0 * 0.6 + 70}`;
       const on = v.key === cur;
       return `<g class="strand" data-v="${v.key}" tabindex="0" role="button" aria-label="${esc(v.title)}">
@@ -275,8 +275,9 @@ function fiber() {
 // forced one, or the OS preference under Auto.
 const prefersLight = matchMedia('(prefers-color-scheme: light)');
 prefersLight.addEventListener('change', () => { if (!mode) render(); });
+const pageMode = () => mode || (prefersLight.matches ? 'light' : 'dark');
 function codeColors(v) {
-  const H = byKey[v].modes[mode || (prefersLight.matches ? 'light' : 'dark')].hl;
+  const H = byKey[v].modes[pageMode()].hl;
   for (const [r, g] of Object.entries(D.role)) {
     const x = H[g] || {};
     root.style.setProperty(`--sx-${r}`, x.fg || H.Normal.fg);
@@ -294,7 +295,7 @@ function render() {
   document.getElementById('vabout').textContent = v.about;
   document.getElementById('vload').textContent = ':colorscheme ' + v.modes.dark.id;
   document.getElementById('picker').innerHTML = D.variants.map(x =>
-    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.hue}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
+    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.hue[pageMode()]}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
     `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
       `<button type="button" data-mode="${m}" aria-pressed="${m === mode}">${m || 'Auto'}</button>`).join('')}</span>`;
   document.getElementById('langs').innerHTML = Object.entries(D.snippets).map(([k, s]) =>

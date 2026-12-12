@@ -110,10 +110,12 @@ os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
 shutil.copy(os.path.join(ROOT, 'extras', 'css', 'darkfiber-all.css'), os.path.join(ROOT, 'docs', 'darkfiber.css'))
 site = {
     'snippets': SNIPS, 'role': ROLE, 'rows': max(len(v['lines']) for v in SNIPS.values()),
-    # A strand's and chip's color: the hero hue, or for a neutral variant
-    # (grey shares frost's accents) its bright text, so it reads as grey.
+    # A strand's and chip's color, per page mode: the hero hue (the same in
+    # both), or for a neutral variant (grey shares frost's accents) its bright
+    # text in that mode, so it reads as grey on either page.
     'variants': [{'key': v, 'title': DATA['variants'][v]['title'], 'about': DATA['variants'][v]['description'],
-                  'hue': DATA['variants'][v]['modes']['dark']['roles']['fg_bright' if v in NEUTRAL else 'accent_light'],
+                  'hue': {m: DATA['variants'][v]['modes'][m if v in NEUTRAL else 'dark']['roles']['fg_bright' if v in NEUTRAL else 'accent_light']
+                          for m in ('dark', 'light')},
                   'modes': {m: {'id': DATA['variants'][v]['modes'][m]['id'], 'hl': slim(v, m),
                                 'roles': DATA['variants'][v]['modes'][m]['roles']} for m in ('dark', 'light')}}
                  for v in VARIANTS],
