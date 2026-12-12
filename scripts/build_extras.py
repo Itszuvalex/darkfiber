@@ -21,7 +21,7 @@ import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-VARIANTS = ['frost', 'red', 'orange', 'yellow', 'green', 'blue', 'purple']
+VARIANTS = ['frost', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'grey']
 MODES = ['dark', 'light']
 
 
@@ -635,15 +635,15 @@ def main():
         'name': 'Darkfiber', 'author': 'Itszuvalex', 'themes': zed}, indent=2) + '\n')
     write('extras/zed/extension.toml', '''id = "darkfiber-theme"
 name = "Darkfiber"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Itszuvalex"]
-description = "Seven hues on a Nord gray ground, each with a dark and a light mode."
+description = "Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode."
 repository = "https://github.com/Itszuvalex/darkfiber"
 ''')
     write('extras/vscode/package.json', json.dumps({
-        'name': 'darkfiber', 'displayName': 'Darkfiber', 'publisher': 'Itszuvalex', 'version': '0.1.0',
-        'description': 'Seven hues on a Nord gray ground, each with a dark and a light mode.',
+        'name': 'darkfiber', 'displayName': 'Darkfiber', 'publisher': 'Itszuvalex', 'version': '0.2.0',
+        'description': 'Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode.',
         'license': 'MIT', 'repository': {'type': 'git', 'url': 'https://github.com/Itszuvalex/darkfiber'},
         'homepage': 'https://itszuvalex.github.io/darkfiber/',
         'bugs': {'url': 'https://github.com/Itszuvalex/darkfiber/issues'},
@@ -653,12 +653,12 @@ repository = "https://github.com/Itszuvalex/darkfiber"
         'contributes': {'themes': vsc}}, indent=2) + '\n')
     write('extras/vscode/LICENSE', open(os.path.join(ROOT, 'LICENSE'), encoding='utf-8').read())
     write('extras/vscode/README.md', vscode_readme(vsc))
-    write('extras/vscode/CHANGELOG.md', '# Changelog\n\n## 0.1.0\n\nFirst release: seven hues, each with a dark and a light theme.\n')
+    write('extras/vscode/CHANGELOG.md', '# Changelog\n\n## 0.2.0\n\nAdds Darkfiber Grey and Darkfiber Grey Light: plain Darkfiber on true grays, without the blue.\n\n## 0.1.0\n\nFirst release: seven hues, each with a dark and a light theme.\n')
     write('extras/vscode/.vscodeignore', '**\n!package.json\n!README.md\n!CHANGELOG.md\n!LICENSE\n!icon.png\n!themes/**\n')
     write('extras/zed/LICENSE', open(os.path.join(ROOT, 'LICENSE'), encoding='utf-8').read())
     write('extras/claude/hooks/variants.ts', claude_variants(pal, zed))
     write('extras/claude/LICENSE', open(os.path.join(ROOT, 'LICENSE'), encoding='utf-8').read())
-    print(f'extras: {len(zed)} Zed and {len(vsc)} VS Code themes, 14 each of zsh/fzf/starship/zellij/btop/hyprland/bat, 7 Claude looks')
+    print(f'extras: {len(zed)} Zed and {len(vsc)} VS Code themes, {len(vsc)} each of zsh/fzf/starship/zellij/btop/hyprland/bat, {len(VARIANTS)} Claude looks')
 
 
 
@@ -668,7 +668,7 @@ def vscode_readme(vsc):
     names = '\n'.join(f'- {t["label"]}' for t in vsc)
     return f"""# Darkfiber
 
-Seven hues on a Nord gray ground, each with a dark and a light mode. The same
+Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode. The same
 colors as the [Darkfiber Neovim colorscheme]({site}), built from its highlights.
 
 ![Darkfiber in VS Code]({site}img/extras/vscode.png)
@@ -679,8 +679,10 @@ colors as the [Darkfiber Neovim colorscheme]({site}), built from its highlights.
 
 Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
 
-Plain Darkfiber keeps Nord's frost blue. The others change the hero hue that
-marks keywords, the cursor and the selection, and keep every other color.
+Plain Darkfiber keeps Nord's frost blue. The hue variants change the hero hue
+that marks keywords, the cursor and the selection, and keep every other color.
+Darkfiber Grey is plain Darkfiber with the blue taken out of the backgrounds,
+borders and text.
 
 ## Elsewhere
 

@@ -6,14 +6,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darkfiber</title>
-<meta name="description" content="Darkfiber: a Neovim colorscheme in seven hues with dark and light modes, built on Nord and nordic.nvim. Terminal, CSS and JSON palettes included.">
+<meta name="description" content="Darkfiber: a Neovim colorscheme in seven hues and a grey, with dark and light modes, built on Nord and nordic.nvim. Terminal, CSS and JSON palettes included.">
 <link rel="stylesheet" href="darkfiber.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet and technical; the palette is the show.
    IDEA: dark fiber, unlit strands that carry light. Each variant is a lit strand.
-   PICTURE: a bundle of seven fibers; the chosen one glows, and the whole page re-lights in its colors.
+   PICTURE: a bundle of eight fibers; the chosen one glows, and the whole page re-lights in its colors.
    COLOUR and TYPE: the page wears Darkfiber's own CSS tokens; IBM Plex Sans + JetBrains Mono.
    LAYOUT: hero with the fiber bundle, variant strip, live editor panes, gallery, install, credits. */
 :root{color-scheme:dark}
@@ -104,14 +104,14 @@ footer{color:var(--df-muted);font-size:14px}
 <header class="band hero">
   <div>
     <h1>Darkfiber</h1>
-    <p class="lede">A Neovim colorscheme in seven hues, each with a dark and a light mode. Pick a hero hue; keywords take a color opposite it. Built on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>.</p>
+    <p class="lede">A Neovim colorscheme in seven hues and a grey, each with a dark and a light mode. Pick a hero hue; keywords take a color opposite it. Grey is plain Darkfiber without the blue in its grays. Built on <a href="https://www.nordtheme.com">Nord</a> and <a href="https://github.com/AlexvZyl/nordic.nvim">nordic.nvim</a>.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install</a>
       <a class="btn" href="https://github.com/Itszuvalex/darkfiber">GitHub</a>
       <a class="btn" href="#credits">Credits</a>
     </div>
   </div>
-  <div class="fiber" aria-label="Seven fiber strands, one per variant; select one to preview it"><svg id="fiber" viewBox="0 0 600 350" role="img"></svg></div>
+  <div class="fiber" aria-label="Eight fiber strands, one per variant; select one to preview it"><svg id="fiber" viewBox="0 0 600 350" role="img"></svg></div>
 </header>
 
 <section class="band rule" id="preview">
@@ -131,9 +131,9 @@ footer{color:var(--df-muted);font-size:14px}
 
 <section class="band rule" id="extras-band">
   <h2>Beyond Neovim</h2>
-  <p class="muted">The same palette in other editors and terminal tools, shown in the default frost theme. Every extra comes in all seven hues, dark and light.</p>
+  <p class="muted">The same palette in other editors and terminal tools, shown in the default frost theme. Every extra comes in all eight variants, dark and light.</p>
   <div class="shots">
-    <figure class="wide"><img src="img/extras/zed.png" alt="Zed in Darkfiber frost" width="2142" height="1341" loading="lazy"><figcaption><b>Zed</b>: <code>extras/zed</code>, an extension with all 14 themes; the project panel keeps ignored files dim</figcaption></figure>
+    <figure class="wide"><img src="img/extras/zed.png" alt="Zed in Darkfiber frost" width="2142" height="1341" loading="lazy"><figcaption><b>Zed</b>: <code>extras/zed</code>, an extension with all 16 themes; the project panel keeps ignored files dim</figcaption></figure>
     <figure class="wide"><img src="img/extras/vscode.png" alt="VS Code in Darkfiber frost" width="2142" height="1341" loading="lazy"><figcaption><b>VS Code</b>: <code>extras/vscode</code>, with the Explorer, tabs and status bar themed too</figcaption></figure>
     <figure><img src="img/extras/claude.png" alt="The Claude desktop app in Darkfiber frost" width="1200" height="1340" loading="lazy"><figcaption><b>Claude</b>: the desktop and mobile apps, with code blocks in the app's Nord highlighting</figcaption></figure>
     <figure><img src="img/extras/zsh.png" alt="zsh + starship in Darkfiber frost" width="1200" height="300" loading="lazy"><figcaption><b>zsh + starship</b>: zsh-syntax-highlighting styles and a starship palette (Catppuccin presets work as they are)</figcaption></figure>
@@ -258,8 +258,8 @@ function fiber() {
   const n = D.variants.length;
   s.innerHTML = `<defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>` +
     D.variants.map((v, i) => {
-      const y0 = 40 + i * 45, y1 = 160 + i * 5;
-      const col = v.modes.dark.roles.accent_light;
+      const y0 = 40 + i * 270 / (n - 1), y1 = 160 + i * 5;
+      const col = v.hue;
       const d = `M -10 ${y0} C 180 ${y0}, 260 ${y1}, 330 ${y1} S 520 ${y0 * 0.6 + 70}, 610 ${y0 * 0.6 + 70}`;
       const on = v.key === cur;
       return `<g class="strand" data-v="${v.key}" tabindex="0" role="button" aria-label="${esc(v.title)}">
@@ -294,7 +294,7 @@ function render() {
   document.getElementById('vabout').textContent = v.about;
   document.getElementById('vload').textContent = ':colorscheme ' + v.modes.dark.id;
   document.getElementById('picker').innerHTML = D.variants.map(x =>
-    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.modes.dark.roles.accent_light}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
+    `<button class="chip" type="button" data-v="${x.key}" aria-pressed="${x.key === cur}"><i style="background:${x.hue}"></i>${esc(x.title.replace('Darkfiber ', '') || 'Darkfiber')}</button>`).join('') +
     `<span class="seg" role="group" aria-label="Page mode">${['', 'dark', 'light'].map(m =>
       `<button type="button" data-mode="${m}" aria-pressed="${m === mode}">${m || 'Auto'}</button>`).join('')}</span>`;
   document.getElementById('langs').innerHTML = Object.entries(D.snippets).map(([k, s]) =>

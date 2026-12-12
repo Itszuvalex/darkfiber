@@ -138,6 +138,9 @@ HEROES = {
     'blue':   [(0.58, 0.130, 262), (0.68, 0.115, 255), (0.78, 0.090, 240), (0.77, 0.075, 222)],
     'purple': [(0.58, 0.105, 298), (0.68, 0.092, 302), (0.78, 0.078, 315), (0.76, 0.072, 335)],
 }
+# Grey is plain Darkfiber on a neutral ground: frost accents and orange
+# keywords, but every background, border and text gray loses its blue.
+HEROES['grey'] = HEROES['frost']
 VARIANTS = list(HEROES)
 
 # Every hue variant gives keywords their own color, roughly opposite the hero,
@@ -150,12 +153,17 @@ KEYWORD = {'red': (0.76, 0.075, 195),     # teal
            'green': (0.74, 0.085, 5),     # rose
            'blue': (0.74, 0.100, 32),     # coral
            'purple': (0.78, 0.075, 170)}  # mint
+NEUTRAL = {'grey'}  # variants whose ground and text are true grays
+# Grays that turn neutral in a NEUTRAL variant, at their own OKLCH lightness.
+NEUTRAL_KEYS = ('black0', 'black1', 'black2', 'gray1', 'gray2', 'gray3', 'gray4', 'gray5',
+                'white0_normal', 'white0_reduce_blue', 'white1', 'white2', 'white3',
+                'darkblack', 'float_bg', 'ink')
 # The aurora color each hero would collide with (see lua/darkfiber/groups/house.lua).
 COLLIDES = {'frost': None, 'red': 'red', 'orange': 'orange', 'yellow': 'yellow',
-            'green': 'green', 'blue': None, 'purple': 'magenta'}
+            'green': 'green', 'blue': None, 'purple': 'magenta', 'grey': None}
 # Search and completion-match "pop": a color opposite the hero.
 POP = {'frost': 'orange', 'red': 'frost', 'orange': 'frost', 'yellow': 'frost',
-       'green': 'orange', 'blue': 'orange', 'purple': 'yellow'}
+       'green': 'orange', 'blue': 'orange', 'purple': 'yellow', 'grey': 'orange'}
 
 ABOUT = {
     'frost':  ('Darkfiber', 'Frost blues, deep to icy, with warm orange keywords.'),
@@ -165,6 +173,7 @@ ABOUT = {
     'green':  ('Darkfiber Green', 'Sage, mint and teal, with rose keywords.'),
     'blue':   ('Darkfiber Blue', 'Cobalt, azure and sky, with coral keywords.'),
     'purple': ('Darkfiber Purple', 'Violet, lilac and orchid, with mint keywords.'),
+    'grey':   ('Darkfiber Grey', 'Plain Darkfiber on true grays, without the blue.'),
 }
 
 
@@ -174,7 +183,7 @@ def build(name, mode):
     p = {}
     if mode == 'dark':
         p.update({k: NORD[k] for k in ('black0', 'black1', 'black2', 'gray1', 'gray2', 'gray3', 'gray4', 'white2', 'white3')})
-        if name == 'frost':
+        if name in ('frost', 'grey'):
             p.update({k: NORD[k] for k in ('white0_normal', 'white0_reduce_blue', 'white1', 'gray5', 'blue0', 'blue1', 'blue2')})
             p['cyan'] = dict(NORD['cyan'])
         else:
@@ -224,6 +233,9 @@ def build(name, mode):
             if k in p:
                 p[k] = {n: fix(c) for n, c in p[k].items()}
         p['gray5'] = ensure_contrast(p['gray5'], bg, 3.0)  # line numbers, borders: UI, not body text
+    if name in NEUTRAL:
+        for k in NEUTRAL_KEYS:
+            p[k] = oklch(hex_to_oklch(p[k])[0], 0, 0)
     p['collides'] = COLLIDES[name]
     p['pop'] = frost['base'] if POP[name] == 'frost' else p[POP[name]]['base']
     return p

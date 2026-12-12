@@ -296,6 +296,48 @@ export const VARIANTS = {
       "conflict": "#9D4528",
       "merged": "#7F5177"
     }
+  },
+  "grey": {
+    "title": "Darkfiber Grey",
+    "description": "Plain Darkfiber on true grays, without the blue.",
+    "dark": {
+      "bg": "#222222",
+      "bgDark": "#1D1D1D",
+      "surface": "#292929",
+      "black2": "#262626",
+      "fg": "#C8C8C8",
+      "fgBright": "#DEDEDE",
+      "muted": "#A2A2A2",
+      "keyword": "#D08770",
+      "red": "#BF616A",
+      "green": "#A3BE8C",
+      "yellow": "#EBCB8B",
+      "number": "#BE9DB8",
+      "added": "#A3BE8C",
+      "removed": "#BF616A",
+      "modified": "#81A1C1",
+      "conflict": "#D08770",
+      "merged": "#B48EAD"
+    },
+    "light": {
+      "bg": "#E9E9E9",
+      "bgDark": "#D8D8D8",
+      "surface": "#E2E2E2",
+      "black2": "#E1E1E1",
+      "fg": "#3D3D3D",
+      "fgBright": "#292929",
+      "muted": "#5C5C5C",
+      "keyword": "#9D4528",
+      "red": "#AA3045",
+      "green": "#517132",
+      "yellow": "#866200",
+      "number": "#835D7E",
+      "added": "#517132",
+      "removed": "#AA3045",
+      "modified": "#446C93",
+      "conflict": "#9D4528",
+      "merged": "#7F5177"
+    }
   }
 } as const satisfies Record<string, Variant>
 

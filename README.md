@@ -1,6 +1,6 @@
 # Darkfiber
 
-A Neovim colorscheme in seven hues, each with a dark and a light mode, plus
+A Neovim colorscheme in seven hues and a grey, each with a dark and a light mode, plus
 matching terminal, CSS and JSON palettes.
 
 Built on [Nord](https://www.nordtheme.com) and
@@ -22,6 +22,7 @@ exactly what comes from where.
 | ![](docs/img/darkfiber-green-swatch.svg) | `darkfiber-green` | sage, mint, teal | rose |
 | ![](docs/img/darkfiber-blue-swatch.svg) | `darkfiber-blue` | cobalt, azure, sky | coral |
 | ![](docs/img/darkfiber-purple-swatch.svg) | `darkfiber-purple` | violet, lilac, orchid | mint |
+| ![](docs/img/darkfiber-grey-swatch.svg) | `darkfiber-grey` | frost blues, on true grays | orange |
 
 Swatches: deep, mid, light and neighbor hero shades, then the keyword color.
 Every variant has a light mode: `:set background=light`.
@@ -35,6 +36,7 @@ Every variant has a light mode: `:set background=light`.
 ![Darkfiber Green](docs/img/darkfiber-green.svg)
 ![Darkfiber Blue](docs/img/darkfiber-blue.svg)
 ![Darkfiber Purple](docs/img/darkfiber-purple.svg)
+![Darkfiber Grey](docs/img/darkfiber-grey.svg)
 
 </details>
 
@@ -51,6 +53,9 @@ Every variant has a light mode: `:set background=light`.
   orange keywords. When a hero lands on an Aurora color that a syntax role uses
   (red macros, yellow types, green strings, purple constants), that role takes
   the orange the keywords freed. Diagnostic and git colors never move.
+- Grey is plain Darkfiber with the blue taken out of its grays. Every
+  background, border and text gray becomes a true gray of the same OKLCH
+  lightness; the frost accents and orange keywords stay.
 - Light mode inverts the neutrals to Snow Storm and pulls every accent down to
   a lightness that reads on it.
 
@@ -103,8 +108,8 @@ Generated files live in [`extras/`](extras):
 | Windows Terminal | `extras/windows-terminal/darkfiber.json` (all schemes) |
 | CSS | `extras/css/darkfiber[-hue].css`, or `darkfiber-all.css` for every variant |
 | JSON | `extras/json/darkfiber.json`: raw palette, semantic roles and ANSI colors |
-| Zed | `extras/zed/`: an extension with all 14 themes (copy `themes/darkfiber.json` to `~/.config/zed/themes/`) |
-| Claude (desktop and mobile apps) | `extras/claude/`: a mod with all 7 variants, light and dark. Install with `/plugin install darkfiber --marketplace Itszuvalex/darkfiber`, switch with `/darkfiber <variant>` |
+| Zed | `extras/zed/`: an extension with all 16 themes (copy `themes/darkfiber.json` to `~/.config/zed/themes/`) |
+| Claude (desktop and mobile apps) | `extras/claude/`: a mod with all 8 variants, light and dark. Install with `/plugin install darkfiber --marketplace Itszuvalex/darkfiber`, switch with `/darkfiber <variant>` |
 | VS Code | Search **Darkfiber** in Extensions, or see the [Marketplace](https://marketplace.visualstudio.com/items?itemName=Itszuvalex.darkfiber) or [Open VSX](https://open-vsx.org/extension/Itszuvalex/darkfiber) (Cursor, VSCodium, Windsurf). Source in `extras/vscode/` |
 | bat / delta | `extras/bat/*.tmTheme` (`bat cache --build` after copying into `$(bat --config-dir)/themes`) |
 | zsh | `extras/zsh/*.zsh`: zsh-syntax-highlighting and autosuggestion styles, plus fzf colors |

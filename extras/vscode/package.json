@@ -2,8 +2,8 @@
   "name": "darkfiber",
   "displayName": "Darkfiber",
   "publisher": "Itszuvalex",
-  "version": "0.1.0",
-  "description": "Seven hues on a Nord gray ground, each with a dark and a light mode.",
+  "version": "0.2.0",
+  "description": "Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -102,6 +102,16 @@
         "label": "Darkfiber Purple Light",
         "uiTheme": "vs",
         "path": "./themes/darkfiber-purple-light-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Grey",
+        "uiTheme": "vs-dark",
+        "path": "./themes/darkfiber-grey-color-theme.json"
+      },
+      {
+        "label": "Darkfiber Grey Light",
+        "uiTheme": "vs",
+        "path": "./themes/darkfiber-grey-light-color-theme.json"
       }
     ]
   }

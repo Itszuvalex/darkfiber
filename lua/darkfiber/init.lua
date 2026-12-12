@@ -1,7 +1,7 @@
 local M = {}
 
 ---Every variant, in display order. `frost` is plain Darkfiber.
-M.variants = { 'frost', 'red', 'orange', 'yellow', 'green', 'blue', 'purple' }
+M.variants = { 'frost', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'grey' }
 
 function M.colorscheme_name(variant)
     return (variant == 'frost' or not variant) and 'darkfiber' or ('darkfiber-' .. variant)

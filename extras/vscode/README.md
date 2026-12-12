@@ -1,6 +1,6 @@
 # Darkfiber
 
-Seven hues on a Nord gray ground, each with a dark and a light mode. The same
+Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode. The same
 colors as the [Darkfiber Neovim colorscheme](https://itszuvalex.github.io/darkfiber/), built from its highlights.
 
 ![Darkfiber in VS Code](https://itszuvalex.github.io/darkfiber/img/extras/vscode.png)
@@ -21,11 +21,15 @@ colors as the [Darkfiber Neovim colorscheme](https://itszuvalex.github.io/darkfi
 - Darkfiber Blue Light
 - Darkfiber Purple
 - Darkfiber Purple Light
+- Darkfiber Grey
+- Darkfiber Grey Light
 
 Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
 
-Plain Darkfiber keeps Nord's frost blue. The others change the hero hue that
-marks keywords, the cursor and the selection, and keep every other color.
+Plain Darkfiber keeps Nord's frost blue. The hue variants change the hero hue
+that marks keywords, the cursor and the selection, and keep every other color.
+Darkfiber Grey is plain Darkfiber with the blue taken out of the backgrounds,
+borders and text.
 
 ## Elsewhere
 

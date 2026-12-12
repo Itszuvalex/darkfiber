@@ -1,7 +1,7 @@
 id = "darkfiber-theme"
 name = "Darkfiber"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Itszuvalex"]
-description = "Seven hues on a Nord gray ground, each with a dark and a light mode."
+description = "Seven hues on a Nord gray ground and one on true grays, each with a dark and a light mode."
 repository = "https://github.com/Itszuvalex/darkfiber"

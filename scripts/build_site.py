@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HL = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'build', 'highlights.json')))
 DATA = json.load(open(os.path.join(ROOT, 'extras', 'json', 'darkfiber.json')))
 VARIANTS = list(DATA['variants'])
+NEUTRAL = {'grey'}  # variants on true grays; see palette/gen.py
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from snippets import SNIPPETS  # noqa: E402
@@ -109,7 +110,10 @@ os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
 shutil.copy(os.path.join(ROOT, 'extras', 'css', 'darkfiber-all.css'), os.path.join(ROOT, 'docs', 'darkfiber.css'))
 site = {
     'snippets': SNIPS, 'role': ROLE, 'rows': max(len(v['lines']) for v in SNIPS.values()),
+    # A strand's and chip's color: the hero hue, or for a neutral variant
+    # (grey shares frost's accents) its bright text, so it reads as grey.
     'variants': [{'key': v, 'title': DATA['variants'][v]['title'], 'about': DATA['variants'][v]['description'],
+                  'hue': DATA['variants'][v]['modes']['dark']['roles']['fg_bright' if v in NEUTRAL else 'accent_light'],
                   'modes': {m: {'id': DATA['variants'][v]['modes'][m]['id'], 'hl': slim(v, m),
                                 'roles': DATA['variants'][v]['modes'][m]['roles']} for m in ('dark', 'light')}}
                  for v in VARIANTS],
